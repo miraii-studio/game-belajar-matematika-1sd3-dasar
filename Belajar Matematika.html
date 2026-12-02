@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koki Cilik Bakery: Dapur Matematika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Koki Cilik Bakery: Dapur Matematika
+   Makna warna: madu = yang bisa diklik/dipilih, mint = benar & maju,
+   stroberi = salah & kanopi toko, karamel = kayu dapur & teks.
+   ========================================================= */
+:root{
+  --cream:#FFF8EE;--cream2:#FDEFD9;--cream3:#F6E0C4;
+  --caramel:#8B5A2B;--caramel-d:#5E3A18;--caramel-l:#EAD2B5;--wood:#C88A55;--wood-d:#9C6533;
+  --straw:#FF6B6B;--straw-d:#D94545;--straw-l:#FFE3E3;
+  --honey:#FFD166;--honey-d:#D99A1E;--honey-l:#FFF2CC;
+  --mint:#2EC4B6;--mint-d:#1C9A8E;--mint-l:#D4F4F0;
+  --ink:#4A2C14;--ink2:#7A5232;--ink3:#9C7656;
+  --fh:'Fredoka','Nunito','Varela Round','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+  --fb:'Nunito','Fredoka','Varela Round','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fb);color:var(--ink);background:#F4E2CB;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+b,strong{font-weight:800}
+.ic{width:1.15em;height:1.15em;flex-shrink:0;display:inline-block;vertical-align:-.2em}
+:focus{outline:none}
+:focus-visible{outline:4px solid var(--mint);outline-offset:3px}
+.nobr{white-space:nowrap}
+#viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle,rgba(255,209,102,.3) 2px,transparent 2.6px) 0 0/30px 30px,linear-gradient(160deg,#FBEBD6,#F3DABD)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;border-radius:12px;
+  background:radial-gradient(circle,rgba(255,209,102,.22) 1.8px,transparent 2.4px) 0 0/26px 26px,linear-gradient(180deg,#FFF8EE 0%,#FFF2E0 100%);
+  box-shadow:0 0 0 1px rgba(234,210,181,.8),0 24px 60px rgba(94,58,24,.22)}
+.screen{position:absolute;left:0;right:0;top:0;bottom:0;display:none;flex-direction:column}
+.screen.inclass{top:70px}
+.screen.active{display:flex;animation:scrIn .4s ease both}
+@keyframes scrIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.1);opacity:0}}
+.shake{animation:shake .45s}
+
+/* ---------- Tombol ---------- */
+.btn{--c:#2EC4B6;--cd:#1C9A8E;font:600 19px/1 var(--fh);border:0;cursor:pointer;border-radius:16px;padding:13px 20px;color:#fff;background:var(--c);box-shadow:0 5px 0 var(--cd),0 9px 18px rgba(94,58,24,.16);display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .08s,box-shadow .08s,filter .15s;white-space:nowrap;position:relative}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cd),0 3px 8px rgba(94,58,24,.16)}
+.btn:disabled{--c:#E9DDCF;--cd:#CDBBA6;color:#FFFDF8;cursor:not-allowed;filter:none;transform:none}
+.btn.honey{--c:#FFD166;--cd:#D99A1E;color:#5E3A18}
+.btn.straw{--c:#FF6B6B;--cd:#D94545}
+.btn.caramel{--c:#A86B3A;--cd:#7A4A22}
+.btn.ghost{--c:#FFFFFF;--cd:#EAD2B5;color:var(--ink);border:2.5px solid #EAD2B5;box-shadow:0 4px 0 var(--cd),0 6px 14px rgba(94,58,24,.08)}
+.btn.ghost:disabled{--c:#FBF6EF;color:#C7B39D}
+.btn.small{font-size:16px;padding:9px 14px;border-radius:13px}
+.btn.big{font-size:22px;padding:16px 26px;border-radius:20px}
+.btn.pulse{animation:btnPulse 1.5s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 5px 0 var(--cd),0 0 0 0 rgba(46,196,182,.55)}50%{box-shadow:0 5px 0 var(--cd),0 0 0 12px rgba(46,196,182,0)}}
+/* Sorotan cahaya untuk tombol target di Demo Dapur */
+.hl{z-index:4}
+.hl::before{content:'';position:absolute;inset:-8px;border-radius:inherit;border:4px solid #FFD166;animation:hlRing 1s ease-out infinite;pointer-events:none}
+@keyframes hlRing{0%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(1.14)}}
+.hl::after{content:'Klik!';position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#FFD166;color:#5E3A18;font:600 13px/1.5 var(--fh);padding:1px 9px;border-radius:999px;box-shadow:0 3px 0 #D99A1E;white-space:nowrap;pointer-events:none;animation:hlTag .6s ease-in-out infinite alternate}
+@keyframes hlTag{from{margin-bottom:0}to{margin-bottom:5px}}
+
+/* ---------- Suara ---------- */
+#sound-btn{position:absolute;top:12px;right:14px;z-index:300;height:44px;padding:0 13px;border-radius:15px;border:2.5px solid #EAD2B5;background:#fff;color:#1C9A8E;cursor:pointer;display:flex;align-items:center;gap:7px;font:600 15px var(--fh);box-shadow:0 4px 0 #EAD2B5}
+#sound-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #EAD2B5}
+#sound-btn.off{color:#B89B7E}
+#sound-btn .ic{width:24px;height:24px}
+
+/* ---------- Gelembung bicara ---------- */
+.bubble{position:relative;background:#fff;border:3px solid #F0D5B3;border-radius:22px;padding:13px 17px;font-size:18px;line-height:1.42;font-weight:700;color:var(--ink);box-shadow:0 6px 0 rgba(240,213,179,.7)}
+.bubble b{color:#B8452B}
+.bubble.pop{animation:bubPop .35s ease}
+@keyframes bubPop{0%{transform:scale(.97);opacity:.35}100%{transform:none;opacity:1}}
+.bubble.tail-up::before{content:'';position:absolute;top:-17px;left:50%;margin-left:-11px;border-style:solid;border-width:0 11px 17px;border-color:transparent transparent #F0D5B3}
+.bubble.tail-up::after{content:'';position:absolute;top:-11px;left:50%;margin-left:-8px;border-style:solid;border-width:0 8px 13px;border-color:transparent transparent #fff}
+.bubble.tail-right::before{content:'';position:absolute;right:-17px;top:40px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #F0D5B3}
+.bubble.tail-right::after{content:'';position:absolute;right:-11px;top:43px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.bubble.tail-left::before{content:'';position:absolute;left:-17px;top:40px;border-style:solid;border-width:11px 17px 11px 0;border-color:transparent #F0D5B3 transparent transparent}
+.bubble.tail-left::after{content:'';position:absolute;left:-11px;top:43px;border-style:solid;border-width:8px 13px 8px 0;border-color:transparent #fff transparent transparent}
+
+/* ---------- Chef Kuki & pelanggan ---------- */
+.chef,.cust{display:block;width:100%;height:100%;overflow:visible}
+.chef .mood,.cust .mood{display:none}
+.chef[data-mood="smile"] .m-smile,.chef[data-mood="explain"] .m-explain,.chef[data-mood="cheer"] .m-cheer,.chef[data-mood="think"] .m-think{display:inline}
+.chef .ck-bob{animation:ckBob 3s ease-in-out infinite}
+@keyframes ckBob{50%{transform:translateY(-5px)}}
+.chef[data-mood="cheer"] .ck-bob{animation:ckHop .55s ease-in-out infinite}
+@keyframes ckHop{50%{transform:translateY(-12px)}}
+.chef .ck-eyes{transform-origin:100px 96px;animation:blink 4.4s infinite}
+.chef .ck-shadow{transform-origin:100px 252px;animation:ckShadow 3s ease-in-out infinite}
+@keyframes ckShadow{50%{transform:scaleX(.86)}}
+.chef.wave .arm-explain{transform-origin:138px 168px;animation:ckWave 1.4s ease-in-out infinite}
+@keyframes ckWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.cust[data-mood="wait"] .m-wait,.cust[data-mood="happy"] .m-happy,.cust[data-mood="think"] .m-think{display:inline}
+.cust .cu-bob{animation:cuBob 3.4s ease-in-out infinite}
+@keyframes cuBob{50%{transform:translateY(-3px)}}
+.cust[data-mood="happy"] .cu-bob{animation:ckHop .6s ease-in-out 3}
+.cust .cu-eyes{transform-origin:80px 90px;animation:blink 5.2s infinite}
+
+/* ---------- Ikon makanan ---------- */
+.ic-straw{--ic:#FF8FA3}.ic-choc{--ic:#7B4A2D}.ic-honey{--ic:#FFD166}.ic-mint{--ic:#7FE0D5}.ic-vanilla{--ic:#FFF1DC}
+svg.it,svg.fi{display:block;flex-shrink:0;overflow:visible}
+
+/* ---------- Bar kelas & stepper 4 tahap ---------- */
+#cbar{position:absolute;left:0;right:0;top:0;height:62px;z-index:20;display:none;align-items:center;gap:14px;padding:0 140px 0 18px;background:#FFFCF6}
+#cbar.show{display:flex}
+#cbar::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#FF6B6B 0 32px,#FFF8EE 32px 64px)}
+#cbar::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:13px;background:radial-gradient(circle at 16px 0,#FF6B6B 12.5px,transparent 13px) 0 0/64px 13px repeat-x,radial-gradient(circle at 48px 0,#FFE3C9 12.5px,transparent 13px) 0 0/64px 13px repeat-x}
+.cb-title{display:flex;flex-direction:column;line-height:1.15;min-width:120px}
+.cb-title b{font:600 21px var(--fh)}
+.cb-title small{font:800 14px var(--fb);color:#C24E2B}
+.stepper{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:auto}
+.stp{display:flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:999px;border:2.5px solid #EAD2B5;background:#fff;font:600 15.5px var(--fh);color:var(--ink3);white-space:nowrap}
+.stp i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:#F6E7D2;color:var(--ink2);font-size:15px}
+.stp i .ic{width:16px;height:16px}
+.stp.cur{background:#FFF2CC;border-color:#FFD166;color:var(--ink);box-shadow:0 3px 0 #EFC04D}
+.stp.cur i{background:#FFD166;color:#5E3A18}
+.stp.done{border-color:#9BE3DA;color:#167A70;background:#F0FBF9}
+.stp.done i{background:#2EC4B6;color:#fff}
+.stp.skip{border-style:dashed;color:#B49579}
+.stp-arrow{color:#D9B48C;width:18px;height:18px;flex-shrink:0}
+
+/* ---------- Beranda ---------- */
+.home-canopy{position:absolute;left:0;right:0;top:0;height:96px;z-index:2;filter:drop-shadow(0 6px 6px rgba(94,58,24,.18))}
+.home-canopy svg{display:block;width:100%;height:100%}
+.home-wrap{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:92px 40px 24px;gap:14px;min-height:0}
+.home-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex:0 0 auto}
+.home-left{display:flex;flex-direction:column;gap:12px}
+.signboard{position:relative;align-self:flex-start;background:linear-gradient(180deg,#B07440,#8B5A2B);border-radius:22px;padding:14px 26px 16px;box-shadow:0 6px 0 #6B4423,0 14px 24px rgba(94,58,24,.2);color:#FFF8EE}
+.signboard::before{content:'';position:absolute;inset:7px;border-radius:16px;border:2px dashed rgba(255,248,238,.35);pointer-events:none}
+.sb-for{display:block;font:800 15px var(--fb);color:#FFE2B8}
+.signboard h1{font:700 54px/1 var(--fh);letter-spacing:-.01em;color:#FFF8EE;text-shadow:0 4px 0 #6B4423;margin-top:2px}
+.signboard h2{font:600 26px var(--fh);color:#FFD166;margin-top:4px}
+.sb-flow{display:flex;align-items:center;gap:6px;margin-top:10px;font:600 14.5px var(--fh);color:#FFF8EE}
+.sb-flow span{background:rgba(255,248,238,.16);border:1.5px solid rgba(255,248,238,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sb-flow .ic{width:15px;height:15px;color:#FFD166}
+.etalase{width:640px;height:80px}
+.etalase svg{display:block;width:100%;height:100%}
+.home-chef{display:flex;align-items:center;gap:14px;margin:8px 70px 0 0}
+.home-chef .bubble{width:300px}
+.hc-chef{width:176px;height:228px;flex:0 0 176px}
+.cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;min-height:0}
+.ccard{--a:#FF6B6B;--al:#FFE3E3;--ad:#D94545;position:relative;display:flex;flex-direction:column;text-align:left;border:3px solid var(--al);border-radius:26px;background:#fff;padding:0;cursor:pointer;overflow:hidden;box-shadow:0 8px 0 var(--al),0 18px 30px rgba(94,58,24,.1);transition:transform .2s,box-shadow .2s;font-family:var(--fb)}
+.ccard:hover{transform:translateY(-6px);box-shadow:0 14px 0 var(--al),0 24px 36px rgba(94,58,24,.14)}
+.ccard:active{transform:translateY(2px)}
+.ccard.k2{--a:#E8A21C;--al:#FFF0C7;--ad:#B97A0C}
+.ccard.k3{--a:#2EC4B6;--al:#D4F4F0;--ad:#1C9A8E}
+.cc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+.cc-role{font:600 16px var(--fh);color:var(--ad);background:var(--al);border-radius:999px;padding:5px 13px}
+.cc-stars{display:flex;gap:2px;color:#EBDCCB}
+.cc-stars .ic{width:24px;height:24px}
+.cc-stars .on{color:#FFC43D}
+.cc-art{flex:1 1 100px;min-height:96px;max-height:190px;display:flex;align-items:center;justify-content:center;margin:4px 14px 0;border-radius:20px;background:linear-gradient(180deg,var(--al),rgba(255,255,255,0))}
+.cc-body{padding:4px 22px 16px;display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.cc-name{font:700 34px/1 var(--fh);color:var(--ink)}
+.cc-topics{display:flex;flex-direction:column;gap:5px}
+.cc-topics span{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--ink2)}
+.cc-topics .ic{color:var(--a);width:20px;height:20px}
+.cc-go{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;font:600 18px var(--fh);color:#fff;background:var(--a);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 var(--ad);white-space:nowrap}
+.ccard.k2 .cc-go{color:#4A2C14}
+
+/* ---------- Tata letak Resep & Demo ---------- */
+.rs-main,.dm-main{flex:1;min-height:0;display:flex;gap:16px;padding:18px 18px 16px}
+.guide{width:280px;flex:0 0 280px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.guide-chef{height:146px;display:flex;justify-content:center;flex:0 0 146px}
+.guide-chef .chef{width:112px;height:146px}
+.guide .bubble{font-size:17px;line-height:1.42;min-height:96px}
+.checklist{margin-top:auto;background:#fff;border:3px solid #F6D9B7;border-radius:20px;padding:11px 14px}
+.checklist h4{font:600 17px var(--fh);color:#C24E2B;margin-bottom:5px}
+.checklist ul{list-style:none}
+.checklist li{display:flex;gap:9px;align-items:flex-start;font-size:15px;font-weight:700;color:var(--ink2);padding:4px 5px;border-radius:10px;line-height:1.3}
+.checklist li .chk{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:3px solid #F0C8A0;display:flex;align-items:center;justify-content:center;color:transparent;background:#fff}
+.checklist li .chk .ic{width:14px;height:14px}
+.checklist li.done{color:#167A70}
+.checklist li.done .chk{background:#2EC4B6;border-color:#1C9A8E;color:#fff}
+.checklist li.just{animation:taskJust .8s ease}
+.checklist .grp{font:600 13px var(--fh);color:var(--ink3);margin:4px 0 1px}
+@keyframes taskJust{0%{background:#C9F2EC}100%{background:transparent}}
+.card-panel{flex:1;min-width:0;display:flex;flex-direction:column;background:#FFFDF8;border:3px solid #F0D5B3;border-radius:26px;overflow:hidden;box-shadow:0 8px 0 rgba(240,213,179,.55),0 14px 26px rgba(94,58,24,.08)}
+.cp-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,#FFF2CC,#FFE7DF);border-bottom:3px solid #F6E0C4;flex:0 0 auto}
+.cp-head .skip{margin-left:auto}
+.rtabs{display:flex;gap:8px}
+.rtab{display:flex;align-items:center;gap:8px;border:2.5px solid #F0C8A0;background:#fff;border-radius:14px;padding:5px 13px 5px 5px;font:600 16px var(--fh);color:var(--ink2);cursor:pointer}
+.rtab i{width:28px;height:28px;border-radius:9px;background:#FFF2CC;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;color:#8B5A2B}
+.rtab i .ic{width:17px;height:17px}
+.rtab.on{border-color:#FF6B6B;background:#FFF1EE;color:var(--ink);box-shadow:0 3px 0 #F7B9AE}
+.rtab.on i{background:#FF6B6B;color:#fff}
+.rtab.ok i{background:#2EC4B6;color:#fff}
+.cp-title{display:flex;align-items:baseline;gap:12px;padding:12px 20px 0;flex:0 0 auto}
+.cp-title h3{font:600 23px var(--fh)}
+.cp-title span{font-size:15px;font-weight:800;color:var(--ink3)}
+.cp-body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.cp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:3px dashed #F6E0C4;background:#FFFBF3;flex:0 0 auto}
+.cp-note{font-size:15px;font-weight:800;color:var(--ink3)}
+.sim{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 20px}
+.sim-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.sim-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#FFF2CC;border:3px solid #F6D58A;border-radius:16px;padding:4px;gap:4px}
+.seg-btn{border:0;background:transparent;border-radius:12px;padding:8px 14px;font:600 16.5px var(--fh);color:#8B5A2B;cursor:pointer;white-space:nowrap}
+.seg-btn.on{background:#fff;box-shadow:0 3px 0 #F0C8A0;color:var(--ink)}
+.seg-btn:disabled{opacity:.55;cursor:not-allowed}
+.stepper-n{display:inline-flex;align-items:center;gap:8px;background:#fff;border:3px solid #F0D5B3;border-radius:16px;padding:4px 6px 4px 14px}
+.sn-label{font-weight:800;color:var(--ink2);font-size:15.5px;margin-right:4px}
+.sn-btn{width:38px;height:38px;border-radius:12px;border:0;background:#FFF2CC;color:#8B5A2B;font:700 24px var(--fh);cursor:pointer;box-shadow:0 3px 0 #F0C8A0;display:flex;align-items:center;justify-content:center}
+.sn-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #F0C8A0}
+.sn-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sn-val{min-width:36px;text-align:center;font:600 26px var(--fh)}
+.ticket{position:relative;background:#FFFDF6;border:3px dashed #F0C8A0;border-radius:16px;padding:14px 16px 12px;box-shadow:0 5px 0 rgba(240,213,179,.6)}
+.ticket small{display:block;font:600 14px var(--fh);color:var(--ink3)}
+.ticket b{display:block;font:600 21px/1.25 var(--fh);color:var(--ink);margin-top:2px}
+.ticket::before{content:'';position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FF6B6B;box-shadow:inset 0 -3px 0 #D94545}
+.dm-prog{display:flex;align-items:center;gap:10px;font:600 17px var(--fh);color:var(--ink2)}
+.dm-dot{width:16px;height:16px;border-radius:50%;background:#F6E7D2;border:2.5px solid #EAD2B5}
+.dm-dot.cur{background:#FFD166;border-color:#D99A1E}
+.dm-dot.ok{background:#2EC4B6;border-color:#1C9A8E}
+.dm-work{flex:1;min-height:0;display:grid;grid-template-columns:1fr 316px;gap:14px;padding:16px 16px 14px}
+.dm-left{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.dm-right{display:flex;flex-direction:column;gap:12px;justify-content:flex-start}
+.done-box{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:#F0FBF9;border:3px solid #9BE3DA;border-radius:22px;padding:18px 14px;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.done-box .db-ico{width:64px;height:64px;border-radius:50%;background:#2EC4B6;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px #C9F2EC}
+.done-box .db-ico .ic{width:38px;height:38px}
+.done-box b{font:600 22px var(--fh);color:#167A70}
+.done-box span{font-size:15.5px;font-weight:800;color:var(--ink2)}
+
+/* ---------- Meja saji & wadah nilai tempat ---------- */
+.meja{position:relative;flex:1;min-height:0;display:flex;border-radius:22px;padding:12px 12px 20px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 3px,transparent 3px 18px),linear-gradient(180deg,#E5B17E,#CF925A);box-shadow:inset 0 -9px 0 rgba(124,74,34,.35),0 8px 16px rgba(94,58,24,.15)}
+.meja-top{flex:1;display:flex;gap:10px;min-height:0}
+.zone{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:16px;background:#FFF8EE;border:3px solid #F3D9B9;overflow:hidden}
+.meja.np3 .z-r{flex:.85}
+.zone-head{display:flex;align-items:center;gap:7px;padding:5px 10px;font:600 15px var(--fh);color:var(--ink2);border-bottom:2px dashed #F3D9B9;flex:0 0 auto}
+.zone-items{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:8px}
+.zone-count{text-align:center;font:600 17px var(--fh);color:var(--ink);padding:4px;background:#FFF2CC;flex:0 0 auto}
+.it.rack{width:52px;height:78px}.it.box{width:68px;height:47px}.it.one{width:28px;height:28px}
+.zone-items .it.one{width:32px;height:32px}
+.zone-items.d1 .it.one{width:26px;height:26px}.zone-items.d1 .it.box{width:54px;height:37px}.zone-items.d1 .it.rack{width:40px;height:60px}
+.zone-items.d2 .it.box{width:44px;height:30px}.zone-items.d2 .it.one{width:21px;height:21px}
+.it.new{animation:dropIn .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dropIn{from{transform:translateY(-18px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.zone-empty{font-size:14px;font-weight:800;color:#C9AF93}
+.pv-ctrl{display:flex;flex-direction:column;gap:10px}
+.pv-ctrl.row{flex-direction:row;justify-content:center;flex-wrap:wrap}
+.ctrl{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid #F3D9B9;border-radius:18px;padding:7px 9px;box-shadow:0 4px 0 #F3D9B9}
+.ctrl-ico{width:48px;height:44px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
+.ctrl-txt{display:flex;flex-direction:column;line-height:1.12;flex:1;min-width:0}
+.ctrl-txt b{font:600 16px var(--fh)}
+.ctrl-txt small{font-weight:800;color:var(--ink3);font-size:13px}
+.cbtn{position:relative;width:50px;height:44px;border-radius:13px;border:0;font:600 18px var(--fh);cursor:pointer;flex:0 0 auto}
+.cbtn.plus{background:#2EC4B6;color:#fff;box-shadow:0 4px 0 #1C9A8E}
+.cbtn.minus{background:#FFE3E3;color:#C24141;box-shadow:0 4px 0 #F5B5B5}
+.cbtn:active{transform:translateY(3px);box-shadow:none}
+.cbtn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.ctrl-n{min-width:32px;text-align:center;font:600 26px var(--fh)}
+.pv-read{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.decomp{font:600 26px var(--fh);color:var(--ink);background:#fff;border:3px solid #F0D5B3;border-radius:16px;padding:6px 16px}
+.decomp b{color:#167A70;font-weight:600}
+.pvchart{display:flex;border:3px solid #F0D5B3;border-radius:14px;overflow:hidden;background:#fff}
+.pvchart div{display:flex;flex-direction:column;align-items:center;min-width:76px;border-left:2px solid #F6E0C4}
+.pvchart div:first-child{border-left:0}
+.pvchart small{font:600 13px var(--fh);color:var(--ink3);background:#FFF8EE;width:100%;text-align:center;padding:2px 0}
+.pvchart b{font:600 30px/1.15 var(--fh);color:var(--ink)}
+.pvchart .zero b{color:#D94545}
+.xchg{display:flex;align-items:center;gap:10px;background:#FFF2CC;border:3px dashed #F6C95A;border-radius:16px;padding:7px 12px;font-size:15.5px;font-weight:800;color:var(--ink2);animation:pop .35s both}
+
+/* ---------- Mesin kasir ---------- */
+.kasir{display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,#FF8A8A,#FF6B6B);border-radius:22px;padding:11px 12px 12px;border:3px solid #E04848;box-shadow:0 6px 0 #C93C3C}
+.kasir-head{display:flex;align-items:center;gap:7px;color:#fff;font:600 15px var(--fh)}
+.kasir-head .ic{width:20px;height:20px}
+.kasir-screen{background:#123B37;border-radius:12px;padding:4px 14px;height:58px;display:flex;align-items:center;justify-content:flex-end;font:600 42px var(--fh);color:#7CF2E3;letter-spacing:.06em;box-shadow:inset 0 3px 8px rgba(0,0,0,.45)}
+.ks-ph{color:#2D7C73;animation:blinkC 1s steps(2) infinite}
+@keyframes blinkC{50%{opacity:0}}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{position:relative;height:46px;border-radius:12px;border:0;background:#FFF8EE;color:var(--ink);font:600 24px var(--fh);cursor:pointer;box-shadow:0 4px 0 #E2C29F}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #E2C29F}
+.key.zero{grid-column:span 2}
+.key.del{background:#FFE3E3;color:#C24141;font-size:17px;box-shadow:0 4px 0 #F2B3B3}
+.key:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- Simulasi nampan (Kelas 1) ---------- */
+.trays{display:flex;gap:18px;align-items:flex-end}
+.nampan{display:grid;grid-template-columns:repeat(5,46px);grid-template-rows:repeat(2,46px);gap:6px;padding:10px;border-radius:18px;background:linear-gradient(180deg,#D7DEE5,#BFC9D3);border:3px solid #98A4B1;box-shadow:inset 0 3px 0 rgba(255,255,255,.6)}
+.slot{position:relative;border-radius:12px;background:rgba(255,255,255,.55);border:2px dashed #A9B4BF;display:flex;align-items:center;justify-content:center}
+.slot.full{border-style:solid;border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.85)}
+.slot.gone svg{opacity:.28}
+.slot.gone::after{content:'';position:absolute;inset:7px;background:linear-gradient(to top right,transparent calc(50% - 2px),#E04848 calc(50% - 2px),#E04848 calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(to top left,transparent calc(50% - 2px),#E04848 calc(50% - 2px),#E04848 calc(50% + 2px),transparent calc(50% + 2px))}
+.slot.pop svg{animation:dropIn .38s cubic-bezier(.3,1.6,.5,1)}
+.slot.need{border-color:#2EC4B6;background:#E8FAF7}
+.slot .cnt{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;border-radius:999px;background:#8B5A2B;color:#fff;font:600 13px/20px var(--fh);font-style:normal;text-align:center;border:2px solid #fff;display:none}
+.slot.counted .cnt,.slot.num .cnt{display:block;animation:pop .3s both}
+.slot.counted{background:#FFF2CC}
+.oven-sheet{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 12px;border-radius:16px;background:#5B6470;border:3px solid #3D444D}
+.oven-sheet span{font:600 13px var(--fh);color:#FFE2B8}
+.os-items{display:flex;gap:6px;min-height:40px;min-width:120px;justify-content:center}
+.t-eq,.cc-eq,.md-eq{display:flex;align-items:center;justify-content:center;gap:12px;font:600 40px var(--fh);flex-wrap:wrap}
+.qn{min-width:56px;text-align:center;padding:0 12px;border-radius:14px;background:#fff;border:3px solid #F0D5B3;line-height:1.2}
+.qn.a{color:#8B5A2B}.qn.b{color:#D94545;border-color:#FFC2C2}.qn.res{color:#C8AE92;border-style:dashed}
+.qn.res.show{color:#167A70;border-style:solid;border-color:#9BE3DA;background:#F0FBF9;animation:pop .4s both}
+.qop{color:#C24E2B}
+
+/* ---------- Hitung bersusun (Kelas 2) ---------- */
+.cc-main{display:flex;gap:16px;align-items:stretch;justify-content:center}
+.board{display:grid;grid-template-columns:34px 64px 64px;align-content:start;background:#FFFDF6;border:3px solid #F0D5B3;border-radius:18px;padding:8px 12px 12px;box-shadow:0 5px 0 rgba(240,213,179,.6);background-image:linear-gradient(90deg,transparent 33px,rgba(240,200,160,.35) 33px,rgba(240,200,160,.35) 35px,transparent 35px)}
+.bd-row{display:contents}
+.bd-head span{font:600 12.5px var(--fh);color:var(--ink3);text-align:center;padding-bottom:2px}
+.bd-row span{display:flex;align-items:center;justify-content:center}
+.dg{font:600 38px/1.15 var(--fh);color:var(--ink);position:relative}
+.dg.x{color:#C8AE92}
+.dg.x::after{content:'';position:absolute;left:16%;right:16%;top:50%;height:3px;background:#E04848;transform:rotate(-20deg)}
+.dg.res{color:#167A70;min-height:44px}
+.ann{font:600 18px/1 var(--fh);color:#C24E2B;min-height:24px}
+.ann .carry{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#FFD166;color:#5E3A18;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 0 #D99A1E}
+.bd-op{font:600 32px var(--fh);color:#C24E2B}
+.bd-line{grid-column:1 / span 3;height:4px;border-radius:2px;background:#8B5A2B;margin:4px 0}
+.ccm{display:grid;grid-template-columns:64px 1fr 190px;gap:6px 10px;align-content:start;background:#FFF8EE;border:3px solid #F3D9B9;border-radius:18px;padding:8px 12px;min-width:430px}
+.ccm-h{font:600 13px var(--fh);color:var(--ink3);text-align:center}
+.ccm-l{display:flex;align-items:center;font:600 19px var(--fh);color:var(--ink2)}
+.ccm-l.res{color:#167A70}
+.ccm-t,.ccm-o{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 6px;border-radius:12px;background:#fff;border:2px dashed #F3D9B9}
+.ccm-row-res{background:#F0FBF9}
+.ccm .it.box{width:46px;height:32px}.ccm .it.one{width:19px;height:19px}
+.it.moved{opacity:.22}
+.it.carry{filter:drop-shadow(0 0 0 #FFD166) drop-shadow(0 0 5px #FFB703)}
+.it.fresh{filter:drop-shadow(0 0 4px #FFB703)}
+.cc-note{font-size:16px;font-weight:800;color:var(--ink2);min-height:24px;text-align:center}
+.cc-prob{font:600 22px var(--fh);color:var(--ink);background:#fff;border:3px solid #F0D5B3;border-radius:14px;padding:4px 14px}
+
+/* ---------- Kali & bagi (Kelas 3) ---------- */
+.md-boxes{display:flex;gap:12px;align-items:flex-start;justify-content:center;min-height:132px;flex-wrap:wrap}
+.pk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pkbox{display:flex;flex-direction:column;border-radius:14px;background:#FFF1EE;border:3px solid #FF8C8C;overflow:hidden;min-width:96px}
+.pkbox .lid{background:repeating-linear-gradient(90deg,#FF6B6B 0 12px,#FFF8EE 12px 24px);text-align:center;padding:3px 6px}
+.pkbox .lid span{display:inline-block;background:#fff;color:#C24141;border-radius:999px;padding:0 8px;font:600 13px/1.45 var(--fh);box-shadow:0 1px 0 #F0B4B4}
+.pkbox .in{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:7px;max-width:116px}
+.pkbox.empty{border-style:dashed;background:transparent;border-color:#F0C8A0}
+.pkbox.empty .in{min-height:54px;align-items:center;font:600 13px var(--fh);color:#C9AF93}
+.pkbox.new{animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}
+.pk-run{font:600 16px var(--fh);color:#C24E2B;min-height:22px}
+.md-share{display:flex;gap:20px;align-items:center;justify-content:center}
+.bowl{display:flex;flex-direction:column;align-items:center;gap:5px}
+.bowl-in{display:grid;grid-template-columns:repeat(6,22px);gap:4px;padding:12px;border-radius:50% 50% 46% 46%/22% 22% 78% 78%;background:linear-gradient(180deg,#FFFFFF,#F3E3CF);border:3px solid #E2C29F;min-width:180px;min-height:90px;align-content:center;justify-content:center}
+.bowl small,.plate small{font:600 13px var(--fh);color:var(--ink3)}
+.plates{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.plate{display:flex;flex-direction:column;align-items:center;gap:4px}
+.plate-in{width:104px;height:76px;border-radius:50%;background:radial-gradient(ellipse at center,#FFFFFF 54%,#F6EADB 56%,#FFFFFF 66%);border:3px solid #E2C29F;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:10px 14px}
+.plate-in .it.one{width:19px;height:19px}
+
+/* ---------- Toko (kasir & dapur) ---------- */
+.tk-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:18px 18px 14px}
+.scene{position:relative;flex:0 0 206px;border-radius:24px;overflow:hidden;border:3px solid #F0D5B3;background:radial-gradient(circle,rgba(255,209,102,.35) 2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(180deg,#FFF6E6,#FDE6C7)}
+.shelf{position:absolute;height:9px;border-radius:5px;background:#C88A55;box-shadow:0 3px 0 #9C6533}
+.shelf-items{position:absolute;display:flex;gap:6px;align-items:flex-end}
+.counter{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(180deg,#C88A55,#A86B3A);border-top:7px solid #E7B077;z-index:3}
+.counter::after{content:'';position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#FF6B6B 0 30px,#FFF8EE 30px 60px);opacity:.9}
+.cust-slot{position:absolute;left:36px;bottom:30px;width:140px;height:184px;z-index:2}
+.cust-slot.enter{animation:custIn .7s cubic-bezier(.3,1.25,.5,1) both}
+.cust-slot.leave{animation:custOut .45s ease-in both}
+@keyframes custIn{from{transform:translateX(560px);opacity:0}to{transform:none;opacity:1}}
+@keyframes custOut{to{transform:translateX(-260px);opacity:0}}
+.order-bubble{position:absolute;left:198px;top:20px;width:470px;z-index:4;font-size:21px;line-height:1.35}
+.order-bubble.enter{animation:pop .4s .45s cubic-bezier(.3,1.4,.5,1) both}
+.order-bubble small{display:block;font:600 14px var(--fh);color:var(--ink3);margin-bottom:2px}
+.scene-side{position:absolute;right:16px;top:14px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tk-num{font:600 17px var(--fh);color:var(--ink2);background:#fff;border:2.5px solid #F0D5B3;border-radius:999px;padding:3px 12px}
+.pg-faces{display:flex;gap:6px}
+.pgf{position:relative;display:block;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #EAD2B5;overflow:hidden}
+.pgf svg{width:100%;height:100%}
+.pgf.todo{filter:grayscale(1);opacity:.5}
+.pgf.cur{border-color:#FFD166;box-shadow:0 0 0 4px rgba(255,209,102,.4)}
+.pgf.ok{border-color:#2EC4B6}
+.pgf.bad{border-color:#FF6B6B}
+.pgw{position:relative}
+.pgw .bdg{position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.pgw .bdg .ic{width:11px;height:11px}
+.pgw .bdg.ok{background:#2EC4B6}.pgw .bdg.bad{background:#FF6B6B}
+.coins{position:relative;display:flex;align-items:center;gap:8px;background:#FFF2CC;border:3px solid #FFD166;border-radius:14px;padding:4px 12px;font:600 16px var(--fh);color:#7A4A0C}
+.coins b{font:600 24px var(--fh);min-width:30px;text-align:center;display:inline-block}
+.coins.bump b{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.5);color:#167A70}}
+.coin-plus{position:absolute;right:6px;top:-8px;font:600 20px var(--fh);color:#167A70;animation:floatUp 1.3s ease-out both;pointer-events:none}
+.scene-chef{position:absolute;right:238px;bottom:20px;width:96px;height:125px;z-index:2}
+.fx{position:absolute;pointer-events:none;z-index:5;animation:floatUp 1.5s ease-out both}
+.fx svg{width:26px;height:26px}
+.work{flex:1;min-height:0;display:grid;grid-template-columns:1fr 330px;gap:14px}
+.work-left{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.work-right{display:flex;flex-direction:column;gap:10px;min-height:0}
+.task-strip{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #F0D5B3;border-radius:16px;padding:7px 14px;font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);flex:0 0 auto}
+.task-strip .ts-chef{width:34px;height:44px;flex:0 0 34px}
+.task-strip b{color:#B8452B}
+.vis{flex:1;min-height:0;border-radius:22px;background:#FFFDF8;border:3px solid #F0D5B3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;position:relative;overflow:hidden}
+.serve{width:100%}
+.result-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;border-radius:22px;padding:16px;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.result-card.ok{background:#F0FBF9;border:3px solid #9BE3DA}
+.result-card.bad{background:#FFF5F2;border:3px solid #FFC9BE}
+.result-card .rc-ico{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.result-card.ok .rc-ico{background:#2EC4B6;box-shadow:0 0 0 8px #C9F2EC}
+.result-card.bad .rc-ico{background:#FF8C8C;box-shadow:0 0 0 8px #FFE0DA}
+.result-card .rc-ico .ic{width:40px;height:40px}
+.result-card b{font:600 24px/1.2 var(--fh)}
+.result-card.ok b{color:#167A70}.result-card.bad b{color:#C24141}
+.result-card span{font-size:16px;font-weight:800;color:var(--ink2);line-height:1.4}
+.result-card .btn{font-size:20px;padding:14px 20px;white-space:normal;max-width:100%}
+/* visual soal cerita */
+.grp-row{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
+.dish{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dish-in{display:grid;grid-template-columns:repeat(var(--cols,4),auto);gap:5px;padding:12px 16px;border-radius:50% 50% 46% 46%/34% 34% 66% 66%;background:radial-gradient(ellipse at 50% 40%,#FFFFFF 60%,#F3E3CF);border:3px solid #E2C29F;justify-content:center}
+.dish small,.lbl{font:600 15px var(--fh);color:var(--ink2);background:#FFF8EE;border:2px solid #F3D9B9;border-radius:999px;padding:1px 12px}
+.bigop{font:600 46px/1 var(--fh);color:#C24E2B}
+.case{display:grid;grid-template-columns:repeat(5,40px);gap:6px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(214,240,246,.75));border:4px solid #A9C9D4;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+.cs-cell{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.cs-cell.gone svg{opacity:.3}
+.cs-cell.gone::after{content:'';position:absolute;inset:6px;background:linear-gradient(to top right,transparent calc(50% - 2px),#E04848 calc(50% - 2px),#E04848 calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(to top left,transparent calc(50% - 2px),#E04848 calc(50% - 2px),#E04848 calc(50% + 2px),transparent calc(50% + 2px))}
+.cs-cell em{position:absolute;top:-8px;right:-8px;min-width:21px;height:21px;border-radius:999px;background:#8B5A2B;color:#fff;font:600 12px/17px var(--fh);font-style:normal;text-align:center;border:2px solid #fff}
+.bag{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bag svg{width:76px;height:90px}
+.bag b{font:600 17px var(--fh);color:#7A4A22;background:#F6E2C6;border-radius:999px;padding:2px 12px}
+.pvgroup{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;border-radius:18px;background:#FFF8EE;border:3px solid #F3D9B9}
+.pvgroup .pvg-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:250px}
+.pvgroup .it.box{width:54px;height:38px}.pvgroup .it.one{width:22px;height:22px}
+.ones-grid{display:grid;grid-template-columns:repeat(4,auto);gap:3px}
+
+/* ---------- Kartu Penjelasan Chef Kuki (modal) ---------- */
+#modal-layer{position:absolute;inset:0;z-index:400;pointer-events:none}
+.backdrop{position:absolute;inset:0;background:rgba(94,58,24,.42);display:flex;align-items:center;justify-content:center;pointer-events:auto;animation:fadeIn .25s both}
+.modal{background:#FFFDF8;border-radius:30px;border:4px solid #F0C8A0;box-shadow:0 14px 0 rgba(240,200,160,.55),0 30px 60px rgba(94,58,24,.3);animation:modalIn .42s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.xcard{width:1150px;max-height:calc(100% - 26px);display:flex;flex-direction:column;overflow:hidden}
+.xc-head{display:flex;align-items:center;gap:14px;padding:6px 22px;background:linear-gradient(90deg,#FFF2CC,#FFE7DF);border-bottom:3px solid #F6E0C4}
+.xc-chef{width:56px;height:72px;flex:0 0 56px}
+.xc-head h2{font:600 27px var(--fh);color:#B8452B}
+.xc-head p{font-weight:800;color:var(--ink2);font-size:16.5px}
+.xc-grid{display:grid;grid-template-columns:440px 1fr;gap:12px;padding:10px 18px;min-height:0;overflow:auto}
+.xc-left{display:flex;flex-direction:column;gap:10px}
+.xsec{border-radius:20px;border:3px solid;padding:8px 13px 10px}
+.xsec h3{display:flex;align-items:center;gap:9px;font:600 19px var(--fh);margin-bottom:6px}
+.xsec h3 i{width:30px;height:30px;border-radius:50%;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px}
+.xsec.s1{border-color:#FFC2B6;background:#FFF6F3}.xsec.s1 h3{color:#C24141}.xsec.s1 h3 i{background:#FF6B6B}
+.xsec.s2{border-color:#9BE3DA;background:#F2FCFA}.xsec.s2 h3{color:#167A70}.xsec.s2 h3 i{background:#2EC4B6}
+.xsec.s3{border-color:#F6D58A;background:#FFFBEF;display:flex;flex-direction:column}.xsec.s3 h3{color:#8B5A2B}.xsec.s3 h3 i{background:#E8A21C}
+.xs-body{display:flex;align-items:center;gap:14px}
+.xs-show{flex:0 0 auto;min-width:118px;padding:10px;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.xsec.s1 .xs-show{box-shadow:inset 0 0 0 3px #FFD9D0}.xsec.s2 .xs-show{box-shadow:inset 0 0 0 3px #C9F2EC}
+.xs-text{font-size:15.5px;font-weight:700;line-height:1.38;color:var(--ink2)}
+.xs-text b{color:var(--ink)}
+.xs-text ul{margin:4px 0 0 18px}
+.mini-screen{background:#123B37;color:#7CF2E3;font:600 34px/1 var(--fh);border-radius:12px;padding:8px 14px;min-width:86px;text-align:right}
+.chips{display:flex;flex-direction:column;gap:5px}
+.chip{display:flex;align-items:center;gap:7px;font:600 17px var(--fh);color:var(--ink)}
+.chip svg{width:34px;height:26px}
+.chip .it.one{width:24px;height:24px}.chip .it.box{width:36px;height:25px}.chip .it.rack{width:20px;height:30px}
+.xv{padding:10px 12px;border-radius:16px;background:#fff;border:2px dashed #F6D58A;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px}
+.xcap{font-size:14.5px;font-weight:800;color:var(--ink3);text-align:center}
+.steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:7px}
+.steps li{counter-increment:st;display:flex;gap:10px;font-size:16.5px;font-weight:700;line-height:1.4;color:var(--ink2)}
+.steps li::before{content:counter(st);flex:0 0 27px;height:27px;border-radius:50%;background:#FFF2CC;color:#8B5A2B;font:600 15px/27px var(--fh);text-align:center}
+.steps b{color:#B8452B}
+.xc-foot{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:8px 20px 12px;border-top:3px dashed #F6E0C4}
+.xc-foot .note{margin-right:auto;font-weight:800;color:var(--ink3);font-size:15.5px}
+.xb-row{display:flex;flex-wrap:wrap;gap:6px 9px;justify-content:center;align-items:flex-end;padding-top:8px}
+.xb{position:relative;display:inline-flex}
+.xb em{position:absolute;top:-10px;right:-9px;min-width:21px;height:21px;border-radius:999px;background:#8B5A2B;color:#fff;font:600 12px/17px var(--fh);font-style:normal;text-align:center;border:2px solid #fff}
+.xb.b2 em{background:#E8A21C}
+.xb.gone svg{opacity:.3}
+.xb.gone::after{content:'';position:absolute;inset:3px;background:linear-gradient(to top right,transparent calc(50% - 1.6px),#E04848 calc(50% - 1.6px),#E04848 calc(50% + 1.6px),transparent calc(50% + 1.6px)),linear-gradient(to top left,transparent calc(50% - 1.6px),#E04848 calc(50% - 1.6px),#E04848 calc(50% + 1.6px),transparent calc(50% + 1.6px))}
+.xb.need{border:2px dashed #2EC4B6;border-radius:10px;width:30px;height:30px;align-items:center;justify-content:center;font:600 14px var(--fh);color:#167A70;background:#E8FAF7}
+.xgroups{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.xg{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 9px;border-radius:14px;background:#FFF8EE;border:2px solid #F3D9B9}
+.xg-in{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:96px}
+.xg .run{font:600 15px var(--fh);color:#C24E2B;white-space:nowrap}
+.confirm{width:540px;padding:22px 28px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cf-chef{width:84px;height:108px}
+.confirm h2{font:600 28px var(--fh)}
+.confirm p{font-weight:800;color:var(--ink2);font-size:17px}
+.cf-btns{display:flex;gap:12px;margin-top:8px}
+
+/* ---------- Apresiasi ---------- */
+.fin-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rays{position:absolute;left:300px;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.2) 0 9deg,rgba(255,209,102,0) 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 50s linear infinite}
+.fin-wrap{position:relative;z-index:2;flex:1;display:flex;align-items:center;gap:26px;padding:20px 46px 22px 30px;min-height:0}
+.fin-left{flex:0 0 380px;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.closed-sign{font:600 22px var(--fh);color:#FFF8EE;background:#8B5A2B;border-radius:14px;padding:6px 18px;box-shadow:0 5px 0 #5E3A18;transform:rotate(-4deg);margin-bottom:16px;position:relative}
+.closed-sign::before{content:'';position:absolute;left:50%;top:-22px;width:60px;height:22px;margin-left:-30px;border:3px solid #8B5A2B;border-bottom:0;border-radius:30px 30px 0 0}
+.fin-chef{width:272px;height:354px;max-height:calc(100% - 120px)}
+.fin-tag{font:600 18px var(--fh);color:var(--ink);background:#fff;border:3px solid #F0D5B3;border-radius:999px;padding:6px 18px;box-shadow:0 4px 0 #F0D5B3;margin-top:4px}
+.fin-card{flex:1;background:#FFFDF8;border:3px solid #F0D5B3;border-radius:30px;padding:22px 30px 24px;box-shadow:0 10px 0 rgba(240,213,179,.6),0 24px 40px rgba(94,58,24,.12);display:flex;flex-direction:column;gap:12px}
+.fc-kick{font:800 16px var(--fb);color:#C24E2B}
+.fc-title{font:700 40px/1 var(--fh);color:var(--ink)}
+.fc-stars{display:flex;gap:14px}
+.fc-stars .st{width:74px;height:74px;color:#EFE3D5;display:inline-flex}
+.fc-stars .st .ic{width:100%;height:100%}
+.fc-stars .st.on{color:#FFC43D;filter:drop-shadow(0 4px 0 #D99A1E);animation:starPop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes starPop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+.fc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#FFF8EE;border:3px solid #F3D9B9;border-radius:18px;padding:9px 16px}
+.stat small{display:block;font-weight:800;color:var(--ink3);font-size:15px}
+.stat b{font:600 34px/1.1 var(--fh);color:var(--ink);display:flex;align-items:center;gap:8px}
+.stat b em{font:600 19px var(--fh);font-style:normal;color:var(--ink3)}
+.stat b svg{width:30px;height:30px}
+.fc-gelar{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#FFF2CC,#FFE7DF);border:3px solid #FFD166;border-radius:18px;padding:10px 16px}
+.medal{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:#FFC43D;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #FFE9A6,inset 0 -4px 0 #D99A1E}
+.medal .ic{width:30px;height:30px}
+.fc-gelar small{display:block;font-weight:800;color:#9C6533;font-size:15px}
+.fc-gelar b{font:600 27px var(--fh);color:#B8452B}
+.fc-msg{font-size:17px;font-weight:700;color:var(--ink2);line-height:1.45}
+.fc-recap{display:flex;gap:8px;flex-wrap:wrap}
+.rcp{display:flex;align-items:center;gap:6px;font:600 14.5px var(--fh);padding:3px 10px 3px 3px;border-radius:999px}
+.rcp .face{display:block;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#fff;overflow:hidden}
+.rcp .face svg{width:100%;height:100%}
+.rcp .ic{width:15px;height:15px}
+.rcp.ok{background:#DDF6F2;color:#167A70}.rcp.bad{background:#FFE6E1;color:#C24141}
+.fc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.fc-btns .btn{font-size:17px;padding:12px 14px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.confetti i{position:absolute;top:-30px;animation-name:fall;animation-timing-function:linear;animation-iteration-count:3;animation-fill-mode:both}
+@keyframes fall{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(900px) rotate(calc(var(--r) + 720deg))}}
+
+/* ---------- Area kerja toko, visual soal, kartu penjelasan ---------- */
+.board>span{display:flex;align-items:center;justify-content:center}
+.bd-h{font:600 12.5px var(--fh);color:var(--ink3);text-align:center;padding-bottom:2px}
+.tk-meja{flex:1;min-height:0;display:flex}
+.ts-text{flex:1}
+.key.tap{transform:translateY(3px);box-shadow:0 1px 0 #E2C29F;background:#FFF2CC}
+.vis .dish-in .it{width:40px;height:40px}
+.case .it{width:34px;height:34px}
+.vis .pkbox .in .it{width:24px;height:24px}
+.vis .pkbox .in{max-width:124px}
+.vis .bowl-in .it{width:22px;height:22px}
+.vis .ones-grid .it.one{width:24px;height:24px}
+.bigop .ic{width:46px;height:46px}
+.vis-cap{font:600 17px var(--fh);color:var(--ink2)}
+.nampan.need-grid{grid-template-columns:repeat(6,46px)}
+.xb>svg{width:32px;height:32px}
+.xplus{font:600 30px var(--fh);color:#C24E2B;align-self:center;margin:0 4px}
+.xg .lbl{font-size:13px;padding:0 9px}
+.xg-in .it.one{width:17px;height:17px}.xg-in .it.box{width:34px;height:24px}.xg-in .it.rack{width:22px;height:33px}
+.xg-in.wide{max-width:150px}
+.xg.extra{border-style:dashed;background:#FFFBEF}
+.xg-empty{font:600 13px var(--fh);color:#C9AF93;padding:8px 4px}
+.xchg-vis{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:#FFF2CC;border-radius:12px;padding:6px 12px;font:600 15px var(--fh);color:var(--ink2)}
+.xchg-vis.col{flex-direction:column;gap:6px}
+.xchg-vis .ten{display:grid;grid-template-columns:repeat(5,auto);gap:2px}
+.xchg-vis .ten .it.one{width:16px;height:16px}.xchg-vis .ten .it.box{width:30px;height:21px}
+.xchg-vis>.it.box{width:52px;height:36px}.xchg-vis>.it.rack{width:30px;height:45px}
+.xchg-vis>.ic{width:22px;height:22px;color:#C24E2B}
+.x-flex{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
+.mini-screen.ok{color:#9FF7EA}
+.xs-show .xcap{font-size:13px}
+#sound-btn span{white-space:nowrap}
+
+.work-right .serve{margin-top:auto}
+.work-right .kasir{gap:7px;padding:9px 11px 11px}
+.work-right .kasir-screen{height:50px;font-size:38px}
+.work-right .keys{gap:7px}
+.work-right .key{height:42px}
+.vis .pvgroup{padding:14px 16px}
+.vis .pvgroup .pvg-in{max-width:360px;gap:10px}
+.vis .pvgroup .it.box{width:76px;height:53px}
+.vis .ones-grid .it.one{width:30px;height:30px}
+.bowl-in .zone-empty{grid-column:1/-1;text-align:center}
+.ctrl-ico svg{max-width:100%}
+.pv-ctrl.row.np3{gap:8px;flex-wrap:nowrap}
+.pv-ctrl.row.np3 .ctrl{padding:6px 7px;gap:6px}
+.pv-ctrl.row.np3 .ctrl-ico{width:38px;flex-basis:38px}
+.pv-ctrl.row.np3 .ctrl-txt{min-width:0;max-width:76px}
+.pv-ctrl.row.np3 .ctrl-txt b{font-size:15px}
+.pv-ctrl.row.np3 .cbtn{width:44px;height:42px}
+.dm-left .cc-main{gap:10px;max-width:100%}
+.dm-left .cc-meja{flex:1;min-width:0}
+.dm-left .ccm{min-width:0;grid-template-columns:48px 1fr 1fr;padding:8px}
+.dm-left .ccm .it.box{width:38px;height:26px}
+.dm-left .ccm .it.one{width:16px;height:16px}
+.dm-left .cc-acts .btn{font-size:17px;padding:11px 14px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <button id="sound-btn" type="button" aria-pressed="true" aria-label="Matikan efek suara"></button>
+
+  <!-- Bar kelas + stepper 4 tahap (tampil di dalam kelas) -->
+  <header id="cbar">
+    <button class="btn ghost small" type="button" data-nav="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z" fill="currentColor"/></svg>Beranda</button>
+    <div class="cb-title"><b id="cb-cls">Kelas 1</b><small id="cb-role">Asisten Roti</small></div>
+    <nav class="stepper" id="stepper" aria-label="Tahap belajar"></nav>
+  </header>
+
+  <!-- BERANDA -->
+  <section id="scr-home" class="screen active" aria-label="Beranda Koki Cilik Bakery">
+    <div class="home-canopy" id="home-canopy"></div>
+    <div class="home-wrap">
+      <div class="home-hero">
+        <div class="home-left">
+          <div class="signboard">
+            <span class="sb-for">Gim matematika untuk SD kelas 1 sampai 3</span>
+            <h1>Koki Cilik Bakery</h1>
+            <h2>Dapur Matematika</h2>
+            <div class="sb-flow" id="sb-flow"></div>
+          </div>
+          <div class="etalase" id="home-etalase"></div>
+        </div>
+        <div class="home-chef">
+          <div class="bubble tail-right">Selamat datang di toko rotiku! Aku <b class="nobr">Chef Kuki</b>. Pilih kelasmu, lalu kita memasak sambil berhitung!</div>
+          <div class="hc-chef" data-chef="explain" data-wave="1"></div>
+        </div>
+      </div>
+      <div class="cards" id="class-cards"></div>
+    </div>
+  </section>
+
+  <!-- TAHAP 1: RESEP BELAJAR -->
+  <section id="scr-resep" class="screen inclass" aria-label="Resep Belajar">
+    <div class="rs-main">
+      <aside class="guide">
+        <div class="guide-chef" id="rs-chef" data-chef="explain"></div>
+        <div class="bubble tail-up" id="rs-say" aria-live="polite"></div>
+        <div class="checklist"><h4>Coba di resep ini</h4><ul id="rs-tasks"></ul></div>
+      </aside>
+      <section class="card-panel">
+        <div class="cp-head"><div class="rtabs" id="rs-tabs"></div><button class="btn ghost small skip" type="button" data-rs="skip">Lewati ke Buka Toko</button></div>
+        <div class="cp-title"><h3 id="rs-title"></h3><span id="rs-sub"></span></div>
+        <div class="cp-body" id="rs-body"></div>
+        <div class="cp-foot"><span class="cp-note" id="rs-note"></span><button class="btn big" type="button" data-rs="demo">Lanjut ke Demo Dapur (Contoh) →</button></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: DEMO DAPUR -->
+  <section id="scr-demo" class="screen inclass" aria-label="Demo Dapur">
+    <div class="dm-main">
+      <aside class="guide">
+        <div class="guide-chef" id="dm-chef" data-chef="explain"></div>
+        <div class="bubble tail-up" id="dm-say" aria-live="polite"></div>
+        <div class="ticket" id="dm-ticket"></div>
+      </aside>
+      <section class="card-panel">
+        <div class="cp-head"><div class="dm-prog" id="dm-prog"></div><button class="btn ghost small skip" type="button" data-dm="skip">Lewati ke Buka Toko</button></div>
+        <div class="cp-body" id="dm-body"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAHAP 3: BUKA TOKO -->
+  <section id="scr-toko" class="screen inclass" aria-label="Buka Toko">
+    <div class="tk-main">
+      <div class="scene" id="tk-scene">
+        <div class="shelf" style="left:700px;top:56px;width:220px"></div>
+        <div class="shelf-items" id="tk-shelf1" style="left:712px;top:22px"></div>
+        <div class="shelf" style="left:700px;top:124px;width:220px"></div>
+        <div class="shelf-items" id="tk-shelf2" style="left:712px;top:90px"></div>
+        <div class="cust-slot" id="tk-cust"></div>
+        <div class="bubble tail-left order-bubble" id="tk-order"></div>
+        <div class="scene-chef" id="tk-chef" data-chef="smile"></div>
+        <div class="scene-side">
+          <span class="tk-num" id="tk-num">Pelanggan 1 dari 5</span>
+          <div class="pg-faces" id="tk-faces"></div>
+          <div class="coins" id="tk-coins"><svg width="26" height="26" aria-hidden="true"><use href="#sCoin"/></svg>Koin roti <b id="tk-coin-n">0</b></div>
+        </div>
+        <div class="counter"></div>
+      </div>
+      <div class="work" id="tk-work"></div>
+    </div>
+  </section>
+
+  <!-- TAHAP 4: APRESIASI -->
+  <section id="scr-akhir" class="screen inclass" aria-label="Apresiasi"></section>
+
+  <div id="modal-layer"></div>
+</div></div>
+
+<script>
+'use strict';
+/* =========================================================
+   1. UTILITAS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const rnd = n => Math.floor(Math.random() * n);
+const times = (n, fn) => { let s = ''; for (let i = 0; i < n; i++) s += fn(i); return s; };
+const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+function TimerGroup() {
+  const ids = new Set();
+  return {
+    set(fn, ms) { const id = setTimeout(() => { ids.delete(id); fn(); }, ms); ids.add(id); return id; },
+    clearAll() { ids.forEach(id => clearTimeout(id)); ids.clear(); }
+  };
+}
+const ScreenT = TimerGroup();   // timer layar: dibersihkan saat pindah layar
+const PartT = TimerGroup();     // timer bagian (kartu resep / contoh demo)
+function restartAnim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function setMood(svg, mood) { if (svg) svg.setAttribute('data-mood', mood); }
+const kali = n => (n === 1 ? 'sekali' : `${n} kali`);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* =========================================================
+   2. EFEK SUARA (Web Audio API, tanpa file audio)
+   ========================================================= */
+const SFX = (() => {
+  let ctx = null, master = null, on = true;
+  try { if (localStorage.getItem('kokicilik-sfx') === '0') on = false; } catch (e) { /* abaikan */ }
+  function ac() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 4;
+        master = ctx.createGain(); master.gain.value = 0.6;
+        master.connect(comp); comp.connect(ctx.destination);
+      } catch (e) { ctx = null; return null; }
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function tone(o) {
+    const c = ac(); if (!c) return;
+    const { f = 440, f2 = 0, type = 'sine', t = 0, dur = 0.15, vol = 0.25, lp = 0 } = o;
+    const now = c.currentTime + t;
+    const osc = c.createOscillator(); osc.type = type; osc.frequency.setValueAtTime(f, now);
+    if (f2) osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    let node = osc;
+    if (lp) { const bq = c.createBiquadFilter(); bq.type = 'lowpass'; bq.frequency.value = lp; osc.connect(bq); node = bq; }
+    node.connect(g); g.connect(master);
+    osc.start(now); osc.stop(now + dur + 0.05);
+  }
+  function noise(t = 0, dur = 0.1, vol = 0.1, freq = 1800, q = 0.8) {
+    const c = ac(); if (!c) return;
+    const len = Math.max(1, Math.floor(c.sampleRate * dur));
+    const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const bq = c.createBiquadFilter(); bq.type = 'bandpass'; bq.frequency.value = freq; bq.Q.value = q;
+    const g = c.createGain(); g.gain.value = vol;
+    src.connect(bq); bq.connect(g); g.connect(master);
+    const now = c.currentTime + t; src.start(now); src.stop(now + dur);
+  }
+  const play = fn => (...a) => { if (on) { try { fn(...a); } catch (e) { /* abaikan */ } } };
+  return {
+    get on() { return on; },
+    set(v) { on = !!v; try { localStorage.setItem('kokicilik-sfx', on ? '1' : '0'); } catch (e) { /* abaikan */ } },
+    unlock() { if (on) ac(); },
+    // klik tombol kayu
+    click: play(() => { tone({ f: 540, f2: 320, type: 'triangle', dur: 0.07, vol: 0.22 }); noise(0, 0.03, 0.05, 2600); }),
+    // tombol mesin kasir
+    key: play(() => { tone({ f: 1250, f2: 980, type: 'square', dur: 0.045, vol: 0.05, lp: 3200 }); tone({ f: 230, type: 'sine', dur: 0.06, vol: 0.12 }); }),
+    // roti ditaruh ke meja
+    pop: play(() => { tone({ f: 260, f2: 880, dur: 0.12, vol: 0.3 }); tone({ f: 1400, f2: 700, type: 'triangle', t: 0.03, dur: 0.07, vol: 0.09 }); }),
+    back: play(() => tone({ f: 700, f2: 360, type: 'triangle', dur: 0.13, vol: 0.16 })),
+    tick: play((i = 0) => tone({ f: 620 + i * 50, type: 'triangle', dur: 0.09, vol: 0.2 })),
+    // bel konter "ding!"
+    bell: play(() => { [[1568, 1.1, 0.22], [3136, 0.7, 0.07], [4704, 0.45, 0.035]].forEach(([f, d, v]) => tone({ f, dur: d, vol: v })); }),
+    ding: play((i = 0) => { const f = [784, 988, 1175, 1319][i % 4]; tone({ f, type: 'triangle', dur: 0.4, vol: 0.2 }); tone({ f: f * 2, dur: 0.25, vol: 0.05 }); }),
+    // "cha-ching!" mesin kasir saat pesanan tepat
+    chaching: play(() => {
+      noise(0, 0.07, 0.2, 3600, 1.2); noise(0.07, 0.05, 0.14, 5200, 1.2);
+      [2093, 2637].forEach(f => tone({ f, t: 0.13, dur: 0.75, vol: 0.12 }));
+      [1047, 1319, 1568, 2093].forEach((f, i) => tone({ f, type: 'triangle', t: 0.22 + i * 0.065, dur: 0.22, vol: 0.12 }));
+    }),
+    // nada lembut saat jawaban belum tepat
+    soft: play(() => { tone({ f: 392, f2: 370, type: 'triangle', dur: 0.26, vol: 0.13 }); tone({ f: 330, f2: 311, type: 'triangle', t: 0.22, dur: 0.38, vol: 0.12 }); }),
+    whoosh: play(() => noise(0, 0.28, 0.07, 900, 0.6)),
+    // fanfare tutup toko
+    fanfare: play(() => {
+      const seq = [[523.25, 0, 0.14], [659.25, 0.15, 0.14], [783.99, 0.3, 0.14], [1046.5, 0.45, 0.3], [880, 0.78, 0.12], [1046.5, 0.92, 0.55]];
+      seq.forEach(([f, t, d]) => { tone({ f, type: 'triangle', t, dur: d + 0.06, vol: 0.14 }); tone({ f: f / 2, type: 'sine', t, dur: d + 0.06, vol: 0.1 }); });
+      [523.25, 659.25, 783.99, 1046.5].forEach(f => tone({ f, type: 'triangle', t: 0.92, dur: 1.1, vol: 0.08 }));
+    })
+  };
+})();
+
+/* =========================================================
+   3. ASET VISUAL (semua inline SVG)
+   ========================================================= */
+const IC = {
+  home: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z" fill="currentColor"/></svg>',
+  soundOn: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h4l5-4v14l-5-4h-4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  soundOff: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h4l5-4v14l-5-4h-4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cross: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',
+  star: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></svg>',
+  arrow: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m-5.5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  back: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-14m5.5-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+  reset: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M19.8 3.8v4.8H15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  skip: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l8-6.5zM12.5 5.5v13l8-6.5z" fill="currentColor"/></svg>',
+  bell: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="1.9" fill="currentColor"/><path d="M4.5 16a7.5 7.5 0 0 1 15 0z" fill="currentColor"/><rect x="2.5" y="17" width="19" height="3.2" rx="1.6" fill="currentColor"/></svg>',
+  serve: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="6.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="13" r="3" fill="currentColor"/><path d="M2.6 4v5.5M4.6 4v5.5M2.6 7.8h2M3.6 9.5V21M21.2 4c-2 1.8-2.2 6.5-.3 8.3V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6 4 9 4 12 5.8 15 4 18 4 21 5.5v13c-3-1.5-6-1.5-9 .3-3-1.8-6-1.8-9-.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5.8v13" stroke="currentColor" stroke-width="2.2"/></svg>',
+  grid: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></svg>',
+  heart: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.5 2.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 9.5 2.4c0 3.7-2.5 7.2-9.5 11.7z" fill="currentColor"/></svg>',
+  cashier: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2.5" fill="currentColor"/><rect x="6" y="3.5" width="12" height="5" rx="1.5" fill="currentColor"/><path d="M7 13.5h2M11 13.5h2M15 13.5h2M7 16.5h2M11 16.5h2M15 16.5h2" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  whisk: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 14c-1-4 2-10 7-10s4 7-1 9c-2 1-4 1.5-6 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+
+/* ---- Simbol SVG bersama (roti, donat, kotak puluhan, rak ratusan, koin, dst.) ---- */
+function buildDefs() {
+  const ics = ['#FF8FA3', '#7B4A2D', '#FFD166', '#7FE0D5', '#FF8FA3'];
+  let boxD = '', boxR = '';
+  for (let row = 0; row < 2; row++) {
+    for (let i = 0; i < 5; i++) {
+      const x = 18 + i * 14, y = 33 + row * 13;
+      boxD += `<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#E3A657" stroke-width="4.6"/><circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${ics[(i + row) % 5]}" stroke-width="2.6"/>`;
+      boxR += `<ellipse cx="${x}" cy="${y + 0.5}" rx="5.7" ry="4.7" fill="#E9A85A" stroke="#B5733A" stroke-width="1.3"/><path d="M${x - 3} ${y - 1.6}q2.5-2 5-1" stroke="#fff" stroke-width="1.2" opacity=".6" fill="none" stroke-linecap="round"/>`;
+    }
+  }
+  const shell = inner => `<path d="M10 6h72l-5 16H15z" fill="#FF8C8C" stroke="#D95C5C" stroke-width="2" stroke-linejoin="round"/><path d="M26 7l-1.5 14M40 7v14M54 7v14M68 7l1.5 14" stroke="#FFF8EE" stroke-width="5"/><rect x="4" y="20" width="84" height="40" rx="8" fill="#F6D7AE" stroke="#B97A45" stroke-width="2.5"/><rect x="9" y="24" width="74" height="31" rx="5" fill="#FDEBD3"/>${inner}<g transform="translate(80 13)"><circle r="10" fill="#FFD166" stroke="#D99A1E" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#5E3A18">10</text></g>`;
+  let rackBuns = '';
+  for (let r = 0; r < 10; r++) {
+    const y = 18 + r * 8.1;
+    rackBuns += `<line x1="9" y1="${(y + 3.1).toFixed(1)}" x2="63" y2="${(y + 3.1).toFixed(1)}" stroke="#AEB8C2" stroke-width="1.4"/>`;
+    for (let c = 0; c < 10; c++) rackBuns += `<circle cx="${(12.6 + c * 5.2).toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="#E9A85A" stroke="#B5733A" stroke-width=".7"/>`;
+  }
+  const dome = (fill, stroke) => `<ellipse cx="20" cy="30.5" rx="16" ry="4.5" fill="#000" opacity=".1"/><path d="M4 28Q4 10 20 10Q36 10 36 28Q20 33 4 28Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 17q5-5 11-4" stroke="#fff" stroke-width="2.4" opacity=".5" fill="none" stroke-linecap="round"/>`;
+  return `<svg id="defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+    <symbol id="sDonut" viewBox="0 0 40 40">
+      <circle cx="20" cy="21.5" r="11.5" fill="none" stroke="#C98345" stroke-width="12"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="#EBB46A" stroke-width="12"/>
+      <circle cx="20" cy="20" r="10.5" fill="none" style="stroke:var(--ic,#FF8FA3)" stroke-width="8"/>
+      <g stroke-width="2.2" stroke-linecap="round"><path d="M12.5 13.5l2 1.2" stroke="#fff"/><path d="M26 11.5l1 2" stroke="#FFD166"/><path d="M29.5 21l-.8 2.2" stroke="#2EC4B6"/><path d="M11.5 25l2-1" stroke="#fff"/><path d="M19 30.6h2.4" stroke="#FF6B6B"/><path d="M26.6 27.4l1.6 1.4" stroke="#fff"/></g>
+    </symbol>
+    <symbol id="sBun" viewBox="0 0 40 40">${dome('#E9A85A', '#B5733A')}<path d="M13 22l4-3M19 21l4-3M25 22l4-3" stroke="#B5733A" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="sChocBun" viewBox="0 0 40 40">${dome('#9A5B34', '#5E3418')}<path d="M8 21q3 3 6 0t6 0t6 0t6 0" stroke="#4A2412" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="sCheeseBun" viewBox="0 0 40 40">${dome('#F2B85E', '#B5733A')}<rect x="11" y="14" width="6" height="6" rx="1.2" fill="#FFE066" stroke="#E3A92B" stroke-width="1.2" transform="rotate(-12 14 17)"/><rect x="18" y="11.5" width="6" height="6" rx="1.2" fill="#FFE066" stroke="#E3A92B" stroke-width="1.2"/><rect x="25" y="14.5" width="6" height="6" rx="1.2" fill="#FFE066" stroke="#E3A92B" stroke-width="1.2" transform="rotate(14 28 17.5)"/></symbol>
+    <symbol id="sStrawBun" viewBox="0 0 40 40">${dome('#F4C08A', '#B5733A')}<ellipse cx="20" cy="17" rx="8" ry="4.6" fill="#FF6B6B" stroke="#D94545" stroke-width="1.5"/><circle cx="17" cy="16" r=".9" fill="#FFE3A0"/><circle cx="21" cy="18" r=".9" fill="#FFE3A0"/><circle cx="24" cy="16" r=".9" fill="#FFE3A0"/></symbol>
+    <symbol id="sCupcake" viewBox="0 0 40 40"><path d="M9 21h22l-3 15H12z" fill="#FFD166" stroke="#D99A1E" stroke-width="2" stroke-linejoin="round"/><path d="M15 22l1 13M20 22v13M25 22l-1 13" stroke="#E3A92B" stroke-width="1.6"/><path d="M7 22c-2-6 3-9 7-8 1-5 11-6 13-1 5-1 9 4 6 9z" fill="#FFB3C6" stroke="#F07A9A" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="11" r="3.4" fill="#FF4D6D"/><path d="M21 8q1.5-4 5-4.5" stroke="#4F7A28" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="sBoxD" viewBox="0 0 92 64">${shell(boxD)}</symbol>
+    <symbol id="sBoxR" viewBox="0 0 92 64">${shell(boxR)}</symbol>
+    <symbol id="sRack" viewBox="0 0 72 108"><rect x="5" y="9" width="62" height="88" rx="6" fill="#F3F5F7" stroke="#8C97A3" stroke-width="3"/>${rackBuns}<circle cx="15" cy="102" r="4.5" fill="#6B7785"/><circle cx="57" cy="102" r="4.5" fill="#6B7785"/><g transform="translate(36 6)"><rect x="-16" y="-5" width="32" height="14" rx="7" fill="#FFD166" stroke="#D99A1E" stroke-width="1.5"/><text y="6" text-anchor="middle" font-size="10" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#5E3A18">100</text></g></symbol>
+    <symbol id="sCoin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#FFD166" stroke="#D99A1E" stroke-width="3"/><circle cx="20" cy="20" r="12" fill="none" stroke="#F5B83D" stroke-width="2"/><path d="M12 24Q12 15 20 15Q28 15 28 24Q20 27 12 24Z" fill="#E9A85A" stroke="#B5733A" stroke-width="1.6"/><path d="M11 12a10 10 0 0 1 6-4" stroke="#fff" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="sBag" viewBox="0 0 60 72"><path d="M20 16q0-11 10-11t10 11" fill="none" stroke="#9C6533" stroke-width="3" stroke-linecap="round"/><path d="M8 18h44l-4 50H12z" fill="#E8C597" stroke="#B88A55" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 18l6 7h32l6-7" fill="#D9B07C" stroke="#B88A55" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="44" r="9" fill="#FF6B6B"/><path d="M25 44q5-6 10 0" stroke="#FFF8EE" stroke-width="2" fill="none"/></symbol>
+  </defs></svg>`;
+}
+const FLAV = ['ic-straw', 'ic-choc', 'ic-honey', 'ic-mint', 'ic-vanilla'];
+// ikon makanan tunggal: id simbol, ukuran, kelas tambahan
+function food(id, w, cls = '', h = w) { return `<svg class="fi ${cls}" width="${w}" height="${h}" aria-hidden="true"><use href="#${id}"/></svg>`; }
+const donut = (w, i = 0, cls = '') => food('sDonut', w, `${FLAV[i % FLAV.length]} ${cls}`);
+const onesSym = item => (item === 'donat' ? 'sDonut' : 'sBun');
+const boxSym = item => (item === 'donat' ? 'sBoxD' : 'sBoxR');
+// ikon wadah nilai tempat
+function placeIcon(k, item, w) {
+  if (k === 'r') return food('sRack', Math.round(w * 0.66), '', w);
+  if (k === 'p') return food(boxSym(item), w, '', Math.round(w * 0.7));
+  return item === 'donat' ? donut(Math.round(w * 0.72), 0) : food('sBun', Math.round(w * 0.72));
+}
+
+/* ---- Chef Kuki: tersenyum, menjelaskan, menyemangati, berpikir ---- */
+function chefSVG(mood = 'smile', cls = '') {
+  const skin = '#FAD4B0', skinD = '#E2A97E';
+  const arm = d => `<path d="${d}" stroke="#E7D6C3" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const hand = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}" stroke="${skinD}" stroke-width="2.5"/>`;
+  return `<svg class="chef ${cls}" viewBox="0 0 200 260" data-mood="${mood}" aria-hidden="true">
+  <ellipse class="ck-shadow" cx="100" cy="252" rx="50" ry="7" fill="#5E3A18" opacity=".14"/>
+  <g class="ck-bob">
+    <rect x="78" y="226" width="19" height="22" rx="8" fill="#6B4423"/><rect x="103" y="226" width="19" height="22" rx="8" fill="#6B4423"/>
+    <g class="mood m-smile m-explain m-think">${arm('M64 168Q50 190 50 208')}${hand(50, 212)}</g>
+    <g class="mood m-smile">${arm('M136 168Q150 190 150 206')}<path d="M151 205 161 181" stroke="#9AA3AD" stroke-width="3.5" stroke-linecap="round"/><path d="M161 181C150 174 151 156 162 157C173 158 172 175 161 181ZM161 181C157 171 158 160 162 157M161 181C166 171 166 161 162 157" fill="none" stroke="#9AA3AD" stroke-width="2.2"/>${hand(150, 210)}</g>
+    <g class="mood m-explain arm-explain">${arm('M136 168Q160 156 164 132')}<rect x="160" y="104" width="8" height="18" rx="4" fill="${skin}" stroke="${skinD}" stroke-width="2"/>${hand(164, 126)}</g>
+    <g class="mood m-cheer">${arm('M64 168Q44 150 40 124')}${hand(40, 116, 10)}${arm('M136 168Q156 150 160 124')}${hand(160, 116, 10)}</g>
+    <path d="M58 172Q60 150 84 146H116Q140 150 142 172L148 230Q100 240 52 230Z" fill="#FFFFFF" stroke="#E7D6C3" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="89" cy="182" r="3.6" fill="#C88A55"/><circle cx="111" cy="182" r="3.6" fill="#C88A55"/><circle cx="89" cy="198" r="3.6" fill="#C88A55"/><circle cx="111" cy="198" r="3.6" fill="#C88A55"/>
+    <path d="M70 206H130L134 233Q100 240 66 233Z" fill="#FFD166" stroke="#E3A92B" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="220" r="8.5" fill="#D99A5B" stroke="#A86B3A" stroke-width="2"/><circle cx="97" cy="217" r="1.6" fill="#5E3A18"/><circle cx="103" cy="221" r="1.6" fill="#5E3A18"/><circle cx="98.5" cy="224.5" r="1.4" fill="#5E3A18"/>
+    <rect x="90" y="134" width="20" height="16" rx="6" fill="${skin}"/>
+    <path d="M83 145H117L100 166Z" fill="#FF6B6B" stroke="#E04848" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="148" r="5" fill="#E04848"/>
+    <g class="ck-head">
+      <circle cx="60" cy="106" r="9" fill="${skin}" stroke="${skinD}" stroke-width="2.5"/><circle cx="140" cy="106" r="9" fill="${skin}" stroke="${skinD}" stroke-width="2.5"/>
+      <circle cx="100" cy="104" r="40" fill="${skin}" stroke="${skinD}" stroke-width="3"/>
+      <path d="M64 60C44 58 44 28 68 28C70 6 98 4 104 18C112 4 142 8 136 30C158 30 156 60 136 60Z" fill="#FFFFFF" stroke="#E7D6C3" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M84 30q4 13 0 24M117 28q-4 14 0 27" stroke="#EFE4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="62" y="56" width="76" height="22" rx="8" fill="#FFFFFF" stroke="#E7D6C3" stroke-width="3"/>
+      <circle cx="78" cy="118" r="7.5" fill="#FF9B9B" opacity=".55"/><circle cx="122" cy="118" r="7.5" fill="#FF9B9B" opacity=".55"/>
+      <ellipse cx="100" cy="110" rx="6" ry="5" fill="#F2A882"/>
+      <g class="mood m-smile"><path d="M80 98q7-8 14 0M106 98q7-8 14 0" stroke="#4A2C14" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M90 126q10 9 20 0" stroke="#7A3E22" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+      <g class="mood m-explain"><g class="ck-eyes"><ellipse cx="87" cy="97" rx="5" ry="6.5" fill="#4A2C14"/><ellipse cx="113" cy="97" rx="5" ry="6.5" fill="#4A2C14"/><circle cx="88.6" cy="95" r="1.8" fill="#fff"/><circle cx="114.6" cy="95" r="1.8" fill="#fff"/></g><path d="M80 85q7-6 14-1M106 84q7-5 14 1" stroke="#8B5A2B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M91 124q9 12 18 0z" fill="#9E3B2E"/><path d="M95 129q5 3 10 0" fill="#FF8FA3"/></g>
+      <g class="mood m-cheer"><path d="M78 99q9-11 18 0M104 99q9-11 18 0" stroke="#4A2C14" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M87 124q13 18 26 0z" fill="#9E3B2E"/><path d="M93 131q7 5 14 0" fill="#FF8FA3"/></g>
+      <g class="mood m-think"><g class="ck-eyes"><ellipse cx="90" cy="94" rx="4.5" ry="6" fill="#4A2C14"/><ellipse cx="116" cy="94" rx="4.5" ry="6" fill="#4A2C14"/><circle cx="91.4" cy="92" r="1.6" fill="#fff"/><circle cx="117.4" cy="92" r="1.6" fill="#fff"/></g><path d="M80 88h13M106 83q8-6 16-2" stroke="#8B5A2B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M95 128q6-3 12 0" stroke="#7A3E22" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <path d="M100 117C92 111 82 113 80 121C86 119 92 122 100 121C108 122 114 119 120 121C118 113 108 111 100 117Z" fill="#8B5A2B"/>
+    </g>
+    <g class="mood m-think">${arm('M136 168Q136 150 121 143')}${hand(117, 141)}<circle cx="160" cy="62" r="4" fill="#fff" stroke="#E7D6C3" stroke-width="2"/><circle cx="174" cy="40" r="11" fill="#fff" stroke="#E7D6C3" stroke-width="2"/><text x="174" y="45.5" text-anchor="middle" font-size="15" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#8B5A2B">?</text></g>
+  </g>
+</svg>`;
+}
+
+/* ---- 5 pelanggan toko ---- */
+const CUSTOMERS = [
+  { name: 'Bu Sari', skin: '#F1C6A0', skinD: '#D9A07A', shirt: '#7FD8CE', shirtD: '#2EC4B6', hideEars: true, my: 0,
+    back: '<path d="M28 152Q32 98 40 78Q46 42 80 40Q114 42 120 78Q128 98 132 152Q80 170 28 152Z" fill="#FFB3C6" stroke="#F07A9A" stroke-width="3"/>',
+    front: '<path d="M45 86Q47 52 80 50Q113 52 115 86" fill="none" stroke="#FFB3C6" stroke-width="12" stroke-linecap="round"/><path d="M40 92Q44 46 80 44Q116 46 120 92" fill="none" stroke="#F07A9A" stroke-width="2.5" opacity=".7"/>' },
+  { name: 'Pak Budi', skin: '#D9A27A', skinD: '#B97F56', shirt: '#FFD166', shirtD: '#E3A92B', my: 6,
+    back: '<path d="M44 84Q44 54 80 52Q116 54 116 84Q110 66 80 64Q50 66 44 84Z" fill="#2B1B10"/>',
+    front: '<path d="M42 72Q44 42 80 42Q116 42 118 72Z" fill="#FF6B6B" stroke="#E04848" stroke-width="3" stroke-linejoin="round"/><path d="M110 70Q136 68 144 78Q124 84 106 78Z" fill="#E04848"/><circle cx="80" cy="44" r="4" fill="#E04848"/>',
+    extra: '<path d="M64 101Q72 95 80 100Q88 95 96 101Q88 104 80 102Q72 104 64 101Z" fill="#2B1B10"/>',
+    collar: '<path d="M62 141 80 156 98 141 92 135 80 146 68 135Z" fill="#fff" stroke="#E3A92B" stroke-width="2" stroke-linejoin="round"/>' },
+  { name: 'Dina', skin: '#F5CDA8', skinD: '#DDAA80', shirt: '#FF8C8C', shirtD: '#E04848', my: 0,
+    back: '<circle cx="38" cy="100" r="15" fill="#5A3A22"/><circle cx="122" cy="100" r="15" fill="#5A3A22"/><path d="M28 84l-12-8 3 15zM132 84l12-8-3 15z" fill="#FF6B6B" stroke="#E04848" stroke-width="1.5" stroke-linejoin="round"/>',
+    front: '<path d="M42 86Q40 48 80 46Q120 48 118 86Q112 64 94 62Q86 72 70 66Q56 66 42 86Z" fill="#5A3A22"/>',
+    collar: '<circle cx="58" cy="176" r="4" fill="#fff" opacity=".85"/><circle cx="80" cy="186" r="4" fill="#fff" opacity=".85"/><circle cx="102" cy="174" r="4" fill="#fff" opacity=".85"/><circle cx="70" cy="200" r="4" fill="#fff" opacity=".85"/><circle cx="94" cy="202" r="4" fill="#fff" opacity=".85"/>' },
+  { name: 'Kakek Hasan', skin: '#E8B892', skinD: '#C99068', shirt: '#C88A55', shirtD: '#9C6533', my: 5,
+    back: '<path d="M44 100Q36 72 52 60M116 100Q124 72 108 60" stroke="#F2F2F2" stroke-width="12" stroke-linecap="round" fill="none"/>',
+    front: '<path d="M62 58q18-9 36 0" stroke="#fff" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/>',
+    extra: '<g fill="rgba(255,255,255,.3)" stroke="#6B4423" stroke-width="3"><circle cx="67" cy="90" r="11"/><circle cx="93" cy="90" r="11"/></g><path d="M78 90h4" stroke="#6B4423" stroke-width="3"/><path d="M66 103Q73 98 80 102Q87 98 94 103Q87 107 80 105Q73 107 66 103Z" fill="#F2F2F2" stroke="#D6D6D6" stroke-width="1"/>',
+    collar: '<circle cx="80" cy="170" r="3.5" fill="#FFD166"/><circle cx="80" cy="188" r="3.5" fill="#FFD166"/><path d="M80 140v70" stroke="#9C6533" stroke-width="2"/>' },
+  { name: 'Rafi', skin: '#C98E66', skinD: '#A66F4A', shirt: '#5DADE2', shirtD: '#2E86C1', my: 0,
+    back: '',
+    front: '<path d="M44 74Q46 44 80 44Q114 44 116 74Z" fill="#2EC4B6" stroke="#1C9A8E" stroke-width="3" stroke-linejoin="round"/><path d="M48 70Q30 68 22 76Q36 82 50 78Z" fill="#1C9A8E"/><path d="M52 76q6-7 12 0q6-7 12 0" fill="#3B2416"/>',
+    collar: '<path d="M80 166l3.5 7 7.6 1.1-5.5 5.4 1.3 7.6L80 183.5l-6.9 3.6 1.3-7.6-5.5-5.4 7.6-1.1z" fill="#FFD166"/>' }
+];
+function custSVG(i, mood = 'wait', face = false) {
+  const c = CUSTOMERS[i], y = c.my || 0;
+  return `<svg class="cust" viewBox="${face ? '34 42 92 92' : '0 0 160 210'}" data-mood="${mood}" aria-hidden="true"><g class="cu-bob">
+    <path d="M28 214L34 152Q80 128 126 152L132 214Z" fill="${c.shirt}" stroke="${c.shirtD}" stroke-width="3" stroke-linejoin="round"/>
+    ${c.collar || ''}${c.back || ''}
+    ${c.hideEars ? '' : `<rect x="70" y="116" width="20" height="22" rx="6" fill="${c.skin}"/><circle cx="43" cy="93" r="7" fill="${c.skin}" stroke="${c.skinD}" stroke-width="2"/><circle cx="117" cy="93" r="7" fill="${c.skin}" stroke="${c.skinD}" stroke-width="2"/>`}
+    <circle cx="80" cy="88" r="38" fill="${c.skin}" stroke="${c.skinD}" stroke-width="3"/>
+    ${c.front || ''}
+    <circle cx="60" cy="102" r="6" fill="#FF9B9B" opacity=".5"/><circle cx="100" cy="102" r="6" fill="#FF9B9B" opacity=".5"/>
+    <g class="mood m-wait"><g class="cu-eyes"><ellipse cx="68" cy="90" rx="4.2" ry="5.6" fill="#3B2416"/><ellipse cx="92" cy="90" rx="4.2" ry="5.6" fill="#3B2416"/><circle cx="69.5" cy="88" r="1.4" fill="#fff"/><circle cx="93.5" cy="88" r="1.4" fill="#fff"/></g><path d="M72 ${106 + y}q8 6 16 0" stroke="#8A3B2E" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g class="mood m-happy"><path d="M62 91q6-8 12 0M86 91q6-8 12 0" stroke="#3B2416" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M69 ${104 + y}q11 15 22 0z" fill="#9E3B2E"/><path d="M74 ${110 + y}q6 4 12 0" fill="#FF8FA3"/></g>
+    <g class="mood m-think"><g class="cu-eyes"><ellipse cx="70" cy="87" rx="3.8" ry="5" fill="#3B2416"/><ellipse cx="94" cy="87" rx="3.8" ry="5" fill="#3B2416"/></g><circle cx="80" cy="${108 + y}" r="3.6" fill="#8A3B2E"/></g>
+    ${c.extra || ''}
+  </g></svg>`;
+}
+
+/* ---- Kanopi garis-garis, etalase, ilustrasi kartu kelas ---- */
+function canopySVG() {
+  const W = 1280, H = 66, seg = 64, n = W / seg;
+  let d = `M0 0H${W}V${H}`;
+  for (let i = n; i > 0; i--) d += `A${seg / 2} 24 0 0 1 ${(i - 1) * seg} ${H}`;
+  d += 'Z';
+  let st = '';
+  for (let i = 0; i < n; i += 2) st += `<rect x="${i * seg}" y="0" width="${seg}" height="${H + 30}" fill="#FF6B6B"/>`;
+  return `<svg viewBox="0 0 ${W} 96" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="awnClip"><path d="${d}"/></clipPath><linearGradient id="awnShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#000" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#awnClip)"><rect width="${W}" height="96" fill="#FFF8EE"/>${st}<rect width="${W}" height="96" fill="url(#awnShade)"/></g><path d="${d}" fill="none" stroke="#D94545" stroke-width="3"/><rect width="${W}" height="9" fill="#8B5A2B"/></svg>`;
+}
+function etalaseSVG() {
+  const row1 = [['sDonut', 'ic-straw'], ['sChocBun', ''], ['sDonut', 'ic-choc'], ['sCupcake', ''], ['sCheeseBun', ''], ['sDonut', 'ic-mint'], ['sStrawBun', ''], ['sDonut', 'ic-honey'], ['sCupcake', ''], ['sBun', '']];
+  const items = row1.map(([id, cls], i) => `<svg class="${cls}" x="${22 + i * 60}" y="16" width="44" height="44"><use href="#${id}"/></svg>`).join('');
+  return `<svg viewBox="0 0 640 92" aria-hidden="true"><rect x="4" y="4" width="632" height="84" rx="18" fill="#E6F4F8" stroke="#A9C9D4" stroke-width="4"/><rect x="12" y="60" width="616" height="10" rx="5" fill="#C88A55"/>${items}<path d="M30 12l40 0M520 12l70 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M14 70h612v10a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#FF6B6B" opacity=".9"/></svg>`;
+}
+function classArt(k) {
+  if (k === 1) {
+    return `<svg viewBox="0 0 270 120" width="262" height="116" aria-hidden="true">
+      <svg x="2" y="24" width="106" height="74"><use href="#sBoxD"/></svg>
+      <text x="122" y="72" text-anchor="middle" font-size="30" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#C24E2B">+</text>
+      ${times(4, i => `<svg class="${FLAV[i]}" x="${136 + (i % 2) * 38}" y="${24 + Math.floor(i / 2) * 38}" width="35" height="35"><use href="#sDonut"/></svg>`)}
+      <text x="240" y="72" text-anchor="middle" font-size="24" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#8B5A2B">= 14</text>
+    </svg>`;
+  }
+  if (k === 2) {
+    return `<svg viewBox="0 0 270 120" width="262" height="116" aria-hidden="true">
+      <rect x="12" y="10" width="246" height="100" rx="16" fill="#FFFDF6" stroke="#F0C8A0" stroke-width="3"/>
+      <text x="150" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#5E3A18"><tspan fill="#B8452B">1</tspan></text>
+      <text x="150" y="58" text-anchor="middle" font-size="26" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#4A2C14">2  7</text>
+      <text x="108" y="84" font-size="24" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#C24E2B">+</text>
+      <text x="150" y="84" text-anchor="middle" font-size="26" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#4A2C14">1  5</text>
+      <rect x="104" y="90" width="80" height="3.5" rx="2" fill="#8B5A2B"/>
+      <text x="150" y="112" text-anchor="middle" font-size="22" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#167A70">4  2</text>
+      <svg x="24" y="34" width="60" height="42"><use href="#sBoxR"/></svg><svg x="198" y="40" width="44" height="44"><use href="#sBun"/></svg>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 270 120" width="262" height="116" aria-hidden="true">
+    <svg x="18" y="8" width="64" height="96"><use href="#sRack"/></svg>
+    <svg x="96" y="40" width="86" height="60"><use href="#sBoxR"/></svg>
+    <svg x="200" y="52" width="40" height="40"><use href="#sBun"/></svg>
+    <text x="50" y="117" text-anchor="middle" font-size="13" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#167A70">100</text>
+    <text x="139" y="117" text-anchor="middle" font-size="13" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#167A70">10</text>
+    <text x="220" y="117" text-anchor="middle" font-size="13" font-weight="700" font-family="Fredoka,Nunito,sans-serif" fill="#167A70">1</text>
+  </svg>`;
+}
+/* =========================================================
+   4. DATA KELAS, RESEP, DEMO, DAN 5 PESANAN PER KELAS
+   ========================================================= */
+const CLASSES = [
+  {
+    id: 1, name: 'Kelas 1', role: 'Asisten Roti',
+    topics: ['Puluhan & satuan (11–30)', 'Tambah-kurang dasar (1–20)'],
+    places: ['p', 's'], caps: { p: 3, s: 20 }, item: 'donat', cust: [0, 1, 2, 3, 4],
+    resepA: { start: { p: 1, s: 3 }, tasks: [{ id: 'p', t: 'Tambah 1 kotak puluhan' }, { id: 'x', t: 'Tukar 10 donat satuan jadi 1 kotak' }] },
+    resepB: { kind: 'tray', title: 'Operasi Hitung Pesanan', sub: 'Menambah dan mengambil roti di nampan (1–20)', tasks: [{ id: 'add', t: 'Tambah roti, lalu hitung semuanya' }, { id: 'sub', t: 'Ambil roti, lalu hitung sisanya' }] },
+    demos: [
+      { kind: 'pv', n: 14, ticket: '14 donat' },
+      { kind: 'op', sim: 'tray', a: 6, b: 5, ans: 11, ticket: '6 roti di nampan + 5 roti baru' }
+    ],
+    orders: [
+      { kind: 'pv', n: 17,
+        say: 'Selamat pagi, Chef! Saya pesan <b>17 donat</b>, ya.',
+        task: 'Susun <b>17 donat</b> di meja saji. Pakai kotak puluhan (isi 10) dan donat satuan.',
+        steps: ['17 terdiri dari <b>1 puluhan</b> dan <b>7 satuan</b>.', '1 puluhan = 1 kotak isi 10 donat. 7 satuan = 7 donat satuan.', 'Jadi sajikan 1 kotak dan 7 donat satuan: 10 + 7 = <b>17</b>.'],
+        note: '1 kotak + 7 donat satuan = 17 donat.' },
+      { kind: 'op', ans: 13, vis: { t: 'add', a: 8, b: 5, ia: { sym: 'sChocBun' }, ib: { sym: 'sCheeseBun' }, la: 'roti cokelat', lb: 'roti keju' },
+        say: 'Saya pesan <b>8 roti cokelat</b> dan <b>5 roti keju</b>.',
+        task: 'Berapa total roti pesanan Pak Budi? Ketik jawabannya di mesin kasir.',
+        why: { 3: '3 adalah hasil 8 − 5. Roti cokelat dan roti keju digabung, jadi kita menambah (+).', 12: 'Hampir! Ada 1 roti yang terlewat. Hitung lanjut dari 8: 9, 10, 11, 12, 13.', 14: 'Hampir! Ada roti yang terhitung dua kali. Hitung lanjut dari 8 pelan-pelan: 9, 10, 11, 12, 13.', 85: '85 didapat dari menulis 8 dan 5 berdampingan. Seharusnya 8 dan 5 dijumlahkan: 8 + 5 = 13.' },
+        steps: ['Mulai dari roti cokelat: ada <b>8</b>.', 'Hitung lanjut roti keju: <b>9, 10, 11, 12, 13</b>.', 'Jadi 8 + 5 = <b>13</b> roti.'],
+        note: '8 + 5 = 13 roti.' },
+      { kind: 'pv', n: 23,
+        say: 'Halo, Chef! Aku mau <b>23 donat</b> untuk teman sekelas.',
+        task: 'Susun <b>23 donat</b> di meja saji dengan kotak puluhan dan donat satuan.',
+        steps: ['23 terdiri dari <b>2 puluhan</b> dan <b>3 satuan</b>.', '2 puluhan = 2 kotak isi 10 donat = 20 donat. 3 satuan = 3 donat satuan.', 'Jadi sajikan 2 kotak dan 3 donat satuan: 20 + 3 = <b>23</b>.'],
+        note: '2 kotak + 3 donat satuan = 23 donat.' },
+      { kind: 'op', ans: 9, vis: { t: 'sub', a: 15, b: 6 },
+        say: 'Kakek beli <b>6 donat</b>, ya. Untuk cucu-cucu di rumah.',
+        task: 'Di etalase ada <b>15 donat</b>, lalu Kakek membeli <b>6 donat</b>. Berapa sisa donat di etalase?',
+        why: { 21: '21 adalah hasil 15 + 6. Donat dibeli, jadi jumlah di etalase berkurang (−).', 6: '6 adalah donat yang dibeli Kakek. Yang ditanya adalah donat yang tersisa di etalase.', 8: 'Hampir! Ada 1 donat sisa yang belum terhitung. Hitung lagi donat yang tidak dicoret.', 10: 'Hampir! Ada 1 donat yang terhitung lebih. Hitung lagi hanya donat yang tidak dicoret.' },
+        steps: ['Mula-mula ada <b>15</b> donat di etalase.', 'Kakek membeli <b>6</b> donat (yang dicoret).', 'Hitung yang tersisa: 1, 2, sampai 9. Jadi 15 − 6 = <b>9</b>.'],
+        note: '15 − 6 = 9 donat tersisa.' },
+      { kind: 'op', ans: 5, vis: { t: 'need', have: 7, need: 12 },
+        say: 'Aku butuh <b>12 roti</b> untuk bekal piknik!',
+        task: 'Di nampan baru ada <b>7 roti</b>. Berapa roti lagi yang harus ditambahkan supaya jadi <b>12</b>?',
+        why: { 19: '19 adalah hasil 12 + 7. Kita mencari berapa roti lagi yang ditambahkan ke 7 supaya menjadi 12.', 12: '12 adalah jumlah roti yang dibutuhkan. Yang ditanya: berapa roti lagi yang harus ditambahkan.', 7: '7 adalah roti yang sudah ada di nampan. Yang ditanya: berapa roti lagi yang masih kurang.', 4: '7 + 4 = 11, masih kurang 1 roti untuk menjadi 12.', 6: '7 + 6 = 13, kelebihan 1 roti dari 12.' },
+        steps: ['Di nampan sudah ada <b>7</b> roti. Yang dibutuhkan <b>12</b>.', 'Hitung lanjut dari 7 sampai 12: <b>8, 9, 10, 11, 12</b>. Ada 5 langkah.', 'Jadi perlu menambah <b>5</b> roti. Cek: 7 + 5 = 12 ✓'],
+        note: '7 + 5 = 12. Tambahkan 5 roti.' }
+    ]
+  },
+  {
+    id: 2, name: 'Kelas 2', role: 'Koki Nampan',
+    topics: ['Nilai tempat (10–99)', 'Hitung 2 digit: menyimpan & meminjam'],
+    places: ['p', 's'], caps: { p: 9, s: 20 }, item: 'roti', cust: [1, 0, 4, 3, 2],
+    resepA: { start: { p: 2, s: 4 }, tasks: [{ id: 'big', t: 'Susun angka lebih dari 50' }, { id: 'x', t: 'Tukar 10 roti satuan jadi 1 kotak' }] },
+    resepB: { kind: 'column', title: 'Operasi Hitung Pesanan', sub: 'Menyimpan dan meminjam, satuan dulu lalu puluhan', tasks: [{ id: 'add', t: 'Selesaikan 1 soal menyimpan (+)' }, { id: 'sub', t: 'Selesaikan 1 soal meminjam (−)' }] },
+    demos: [
+      { kind: 'pv', n: 46, ticket: '46 roti' },
+      { kind: 'op', sim: 'column', a: 27, b: 15, ans: 42, ticket: '27 roti + 15 roti' }
+    ],
+    orders: [
+      { kind: 'pv', n: 54,
+        say: 'Saya pesan <b>54 roti</b> untuk rapat kantor.',
+        task: 'Susun <b>54 roti</b> di meja saji dengan kotak puluhan dan roti satuan.',
+        steps: ['54 terdiri dari <b>5 puluhan</b> dan <b>4 satuan</b>.', '5 puluhan = 5 kotak isi 10 = 50 roti. 4 satuan = 4 roti satuan.', 'Jadi sajikan 5 kotak dan 4 roti satuan: 50 + 4 = <b>54</b>.'],
+        note: '5 kotak + 4 roti satuan = 54 roti.' },
+      { kind: 'op', ans: 42, vis: { t: 'pvadd', a: 24, b: 18, box: 'sBoxR', ia: { sym: 'sCheeseBun' }, ib: { sym: 'sStrawBun' }, la: 'roti keju', lb: 'roti stroberi' },
+        say: 'Saya pesan <b>24 roti keju</b> dan <b>18 roti stroberi</b>.',
+        task: 'Berapa total semua roti pesanan Bu Sari? Ketik di mesin kasir.',
+        why: { 32: '32: satuan 4 + 8 = 12 sudah ditulis 2, tapi simpanan 1 puluhan lupa ditambahkan. Puluhan seharusnya 2 + 1 + 1 = 4.', 312: '312: hasil satuan 12 ditulis semuanya. Seharusnya tulis 2 di satuan, lalu simpan 1 puluhan.', 6: '6 adalah hasil 24 − 18. Roti keju dan roti stroberi digabung, jadi kita menambah (+).', 41: 'Hampir! Cek satuannya lagi: 4 + 8 = 12, jadi angka satuannya 2.', 43: 'Hampir! Cek satuannya lagi: 4 + 8 = 12, jadi angka satuannya 2.' },
+        steps: ['Satuan dulu: 4 + 8 = <b>12</b>. Tulis 2, simpan 1 puluhan (10 roti masuk 1 kotak).', 'Puluhan: 2 + 1 + 1 (simpanan) = <b>4</b>.', 'Jadi 24 + 18 = <b>42</b> roti.'],
+        note: '24 + 18 = 42 roti.' },
+      { kind: 'pv', n: 72, words: true,
+        say: 'Aku pesan roti <b>7 puluhan dan 2 satuan</b>, Chef!',
+        task: 'Susun pesanan <b>7 puluhan dan 2 satuan</b> di meja saji!',
+        steps: ['7 puluhan = 7 kotak isi 10 = 70 roti.', '2 satuan = 2 roti satuan.', 'Jadi sajikan 7 kotak dan 2 roti satuan: 70 + 2 = <b>72</b>.'],
+        note: '7 kotak + 2 roti satuan = 72 roti.' },
+      { kind: 'op', ans: 25, vis: { t: 'pvsub', a: 42, b: 17 },
+        say: 'Kakek borong <b>17 donat</b>, ya!',
+        task: 'Pagi ini ada stok <b>42 donat</b>, lalu terjual <b>17 donat</b>. Berapa sisa donat sekarang?',
+        why: { 35: '35: satuannya dihitung 7 − 2 (terbalik). Padahal 2 − 7 tidak bisa, jadi pinjam 1 puluhan: 12 − 7 = 5, lalu puluhan 3 − 1 = 2.', 59: '59 adalah hasil 42 + 17. Donat terjual, jadi stok berkurang (−).', 24: 'Hampir! Satuan setelah meminjam: 12 − 7 = 5, jadi angka satuannya 5.', 26: 'Hampir! Satuan setelah meminjam: 12 − 7 = 5, jadi angka satuannya 5.' },
+        steps: ['Satuan dulu: 2 − 7 tidak bisa. Pinjam 1 puluhan (buka 1 kotak): 12 − 7 = <b>5</b>.', 'Puluhan tinggal 3. Lalu 3 − 1 = <b>2</b>.', 'Jadi 42 − 17 = <b>25</b> donat. Cek: 25 + 17 = 42 ✓'],
+        note: '42 − 17 = 25 donat.' },
+      { kind: 'op', ans: 44, vis: { t: 'pvadd', a: 28, b: 16, box: 'sBoxD', ia: { sym: 'sDonut', cls: 'ic-choc' }, ib: { sym: 'sDonut', cls: 'ic-straw' }, la: 'donat cokelat', lb: 'donat stroberi' },
+        say: 'Aku beli <b>28 donat cokelat</b>. Eh, tambah <b>16 donat stroberi</b>, ya!',
+        task: 'Berapa total pesanan donat Dina sekarang? Ketik di mesin kasir.',
+        why: { 34: '34: satuan 8 + 6 = 14 sudah ditulis 4, tapi simpanan 1 puluhan lupa ditambahkan. Puluhan seharusnya 2 + 1 + 1 = 4.', 314: '314: hasil satuan 14 ditulis semuanya. Seharusnya tulis 4 di satuan, lalu simpan 1 puluhan.', 12: '12 adalah hasil 28 − 16. Pesanannya ditambah, jadi kita menjumlahkan (+).', 43: 'Hampir! Cek satuannya lagi: 8 + 6 = 14, jadi angka satuannya 4.', 45: 'Hampir! Cek satuannya lagi: 8 + 6 = 14, jadi angka satuannya 4.' },
+        steps: ['Satuan dulu: 8 + 6 = <b>14</b>. Tulis 4, simpan 1 puluhan.', 'Puluhan: 2 + 1 + 1 (simpanan) = <b>4</b>.', 'Jadi 28 + 16 = <b>44</b> donat.'],
+        note: '28 + 16 = 44 donat.' }
+    ]
+  },
+  {
+    id: 3, name: 'Kelas 3', role: 'Kepala Bakery',
+    topics: ['Ratusan, puluhan, satuan', 'Perkalian & pembagian dasar'],
+    places: ['r', 'p', 's'], caps: { r: 9, p: 15, s: 20 }, item: 'roti', cust: [0, 4, 1, 2, 3],
+    resepA: { start: { r: 1, p: 2, s: 3 }, tasks: [{ id: 'r', t: 'Tambah 1 rak ratusan' }, { id: 'zero', t: 'Buat angka dengan 0 kotak puluhan' }] },
+    resepB: { kind: 'multdiv', title: 'Operasi Hitung Pesanan', sub: 'Perkalian = tambah berulang, pembagian = bagi rata ke piring', tasks: [{ id: 'mul', t: 'Susun semua paket kotak (×)' }, { id: 'div', t: 'Bagi donat ke piring sampai habis (:)' }] },
+    demos: [
+      { kind: 'pv', n: 134, ticket: '134 roti untuk pesta' },
+      { kind: 'op', sim: 'mult', g: 3, e: 6, ans: 18, ticket: '3 kotak donat, tiap kotak isi 6' }
+    ],
+    orders: [
+      { kind: 'pv', n: 245,
+        say: 'Saya pesan <b>245 roti</b> untuk acara sekolah.',
+        task: 'Susun <b>245 roti</b> dengan rak ratusan, kotak puluhan, dan roti satuan.',
+        steps: ['245 terdiri dari <b>2 ratusan</b>, <b>4 puluhan</b>, dan <b>5 satuan</b>.', '2 ratusan = 2 rak isi 100 = 200. 4 puluhan = 4 kotak isi 10 = 40. 5 satuan = 5 roti.', 'Jadi sajikan 2 rak, 4 kotak, dan 5 roti satuan: 200 + 40 + 5 = <b>245</b>.'],
+        note: '2 rak + 4 kotak + 5 roti satuan = 245 roti.' },
+      { kind: 'op', ans: 28, vis: { t: 'boxes', g: 4, e: 7, sym: 'sCupcake', lbl: 'kue' },
+        say: 'Aku beli <b>4 kotak kue</b>. Tiap kotak isi <b>7 kue</b>.',
+        task: 'Berapa total kue yang dibeli Rafi? Ketik di mesin kasir.',
+        why: { 11: '11 adalah hasil 4 + 7. Padahal ada 4 kotak yang masing-masing berisi 7, jadi 7 dijumlahkan 4 kali.', 21: '21 = 7 + 7 + 7. Itu baru 3 kotak. Masih ada 1 kotak lagi!', 35: '35 = 7 + 7 + 7 + 7 + 7. Itu 5 kotak, padahal hanya ada 4 kotak.', 47: '47 didapat dari menulis 4 dan 7 berdampingan. Seharusnya 4 × 7 = 7 + 7 + 7 + 7 = 28.' },
+        steps: ['4 × 7 artinya <b>4 kotak</b>, masing-masing berisi <b>7</b> kue.', 'Jumlahkan berulang: 7 + 7 + 7 + 7.', '7, 14, 21, <b>28</b>. Jadi 4 × 7 = 28 kue.'],
+        note: '4 × 7 = 7 + 7 + 7 + 7 = 28 kue.' },
+      { kind: 'pv', n: 306, words: true,
+        say: 'Saya pesan roti <b>3 ratusan, 0 puluhan, dan 6 satuan</b>.',
+        task: 'Susun pesanan <b>3 ratusan, 0 puluhan, dan 6 satuan</b> di meja saji!',
+        steps: ['3 ratusan = 3 rak isi 100 = 300 roti.', '0 puluhan = <b>tidak ada</b> kotak puluhan. Angka 0 menjaga tempat puluhan tetap kosong.', '6 satuan = 6 roti. Jadi 300 + 0 + 6 = <b>306</b>: 3 rak dan 6 roti satuan.'],
+        note: '3 rak + 0 kotak + 6 roti satuan = 306 roti.' },
+      { kind: 'op', ans: 6, vis: { t: 'share', total: 24, plates: 4 },
+        say: 'Chef, tolong bagi <b>24 donat</b> sama rata ke <b>4 piring</b>, ya!',
+        task: 'Chef Kuki punya <b>24 donat</b> untuk dibagi sama rata ke <b>4 piring</b>. Berapa donat di tiap piring?',
+        why: { 20: '20 adalah hasil 24 − 4. Kita membagi rata ke 4 piring, bukan mengambil 4 donat.', 28: '28 adalah hasil 24 + 4. Membagi rata membuat donat di tiap piring lebih sedikit.', 96: '96 adalah hasil 24 × 4. Membagi rata membuat donat di tiap piring lebih sedikit, bukan lebih banyak.', 4: '4 adalah jumlah piringnya. Yang ditanya: berapa donat di tiap piring.', 5: 'Cek: 4 piring × 5 donat = 20. Masih ada 4 donat yang belum dibagi.', 7: 'Cek: 4 piring × 7 donat = 28, padahal donatnya hanya 24.' },
+        steps: ['Bagikan donat satu per satu ke 4 piring secara bergiliran.', 'Setiap putaran memakai 4 donat: 4, 8, 12, 16, 20, 24. Ada <b>6</b> putaran.', 'Jadi 24 : 4 = <b>6</b> donat per piring. Cek: 4 × 6 = 24 ✓'],
+        note: '24 : 4 = 6 donat di tiap piring.' },
+      { kind: 'op', ans: 23, vis: { t: 'boxplus', g: 5, e: 4, extra: 3 },
+        say: 'Kakek pesan <b>5 kotak donat</b> isi 4, ditambah <b>3 donat satuan</b>.',
+        task: 'Tiap kotak berisi <b>4 donat</b>. Berapa total donat pesanan Kakek?',
+        why: { 20: '20 baru hasil 5 kotak × 4 donat. Jangan lupa 3 donat satuan!', 12: '12 adalah hasil 5 + 4 + 3. Padahal ada 5 kotak yang masing-masing berisi 4 donat.', 35: '35 = 5 × 7. Sepertinya 3 donat satuan ikut dimasukkan ke setiap kotak. Padahal 3 donat itu hanya ditambahkan sekali.' },
+        steps: ['Hitung kotak dulu: 5 × 4 = 4 + 4 + 4 + 4 + 4 = <b>20</b>.', 'Tambahkan donat satuan: 20 + 3 = <b>23</b>.', 'Jadi totalnya <b>23</b> donat.'],
+        note: '(5 × 4) + 3 = 20 + 3 = 23 donat.' }
+    ]
+  }
+];
+const CLS = id => CLASSES.find(c => c.id === id);
+const digitsOf = n => ({ r: Math.floor(n / 100), p: Math.floor(n / 10) % 10, s: n % 10 });
+const totalOf = c => (c.r || 0) * 100 + (c.p || 0) * 10 + (c.s || 0);
+
+/* Validasi otomatis: setiap kunci jawaban dihitung ulang dari parameter soal */
+function opAnswer(v) {
+  switch (v.t) {
+    case 'add': case 'pvadd': return v.a + v.b;
+    case 'sub': case 'pvsub': return v.a - v.b;
+    case 'need': return v.need - v.have;
+    case 'boxes': return v.g * v.e;
+    case 'share': return v.total % v.plates === 0 ? v.total / v.plates : NaN;
+    case 'boxplus': return v.g * v.e + v.extra;
+  }
+  return NaN;
+}
+function validateData() {
+  const errs = [];
+  CLASSES.forEach(c => {
+    const chk = (cond, msg) => { if (!cond) errs.push(`${c.name}: ${msg}`); };
+    c.orders.forEach((o, i) => {
+      const tag = `pesanan ${i + 1}`;
+      chk(Array.isArray(o.steps) && o.steps.length >= 2, `${tag} kurang langkah penjelasan`);
+      if (o.kind === 'pv') {
+        const d = digitsOf(o.n);
+        chk(totalOf(d) === o.n, `${tag} komposisi ${o.n} salah`);
+        chk(d.r === 0 || c.places.includes('r'), `${tag} butuh rak ratusan`);
+        c.places.forEach(k => chk(d[k] <= c.caps[k], `${tag} melebihi batas ${k}`));
+        if (o.words) {
+          const want = c.places.includes('r') ? `${d.r} ratusan, ${d.p} puluhan, dan ${d.s} satuan` : `${d.p} puluhan dan ${d.s} satuan`;
+          chk(o.say.replace(/<[^>]+>/g, '').includes(want), `${tag} teks "${want}" tidak cocok dengan ${o.n}`);
+        } else chk(o.say.includes(`<b>${o.n} `), `${tag} angka di pesanan tidak cocok`);
+      } else {
+        chk(opAnswer(o.vis) === o.ans, `${tag} kunci ${o.ans} ≠ hitungan ${opAnswer(o.vis)}`);
+        chk(o.why && !Object.keys(o.why).includes(String(o.ans)), `${tag} kunci jawaban punya alasan salah`);
+        chk(o.why && Object.keys(o.why).length >= 3, `${tag} alasan pengecoh kurang`);
+      }
+    });
+    c.demos.forEach((d, i) => {
+      if (d.kind === 'pv') chk(c.places.includes('r') || d.n < 100, `demo ${i + 1} butuh rak`);
+      if (d.sim === 'tray') chk(d.a + d.b === d.ans, `demo ${i + 1} kunci salah`);
+      if (d.sim === 'column') chk(d.a + d.b === d.ans, `demo ${i + 1} kunci salah`);
+      if (d.sim === 'mult') chk(d.g * d.e === d.ans, `demo ${i + 1} kunci salah`);
+    });
+  });
+  return errs;
+}
+/* =========================================================
+   5. NAVIGASI, STEPPER 4 TAHAP, MODAL, KONFETI, SKALA LAYAR
+   ========================================================= */
+const STAGES = ['Resep Belajar', 'Demo Dapur', 'Buka Toko!', 'Apresiasi'];
+const STAGE_OF = { resep: 0, demo: 1, toko: 2, akhir: 3 };
+const Flow = {
+  cls: null, done: [false, false, false, false],
+  set(clsId) { if (this.cls !== clsId) { this.cls = clsId; this.done = [false, false, false, false]; } },
+  render(stage) {
+    const c = CLS(this.cls); if (!c) return;
+    $('#cb-cls').textContent = c.name; $('#cb-role').textContent = c.role;
+    $('#stepper').innerHTML = STAGES.map((s, i) => {
+      const st = i === stage ? 'cur' : this.done[i] ? 'done' : i < stage ? 'skip' : 'todo';
+      const arrow = i ? '<svg class="stp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+      return `${arrow}<span class="stp ${st}"${i === stage ? ' aria-current="step"' : ''} title="${st === 'skip' ? s + ' (dilewati)' : s}"><i>${st === 'done' ? IC.check : i + 1}</i>${s}</span>`;
+    }).join('');
+  }
+};
+const App = {
+  scale: 1, nav: 0, cur: 'home',
+  go(name) {
+    this.nav++;
+    ScreenT.clearAll(); PartT.clearAll(); Modal.close(); Confetti.clear();
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + name));
+    $('#cbar').classList.toggle('show', name !== 'home');
+    this.cur = name;
+    if (name !== 'home') Flow.render(STAGE_OF[name]);
+  },
+  home() { this.go('home'); Home.refresh(); }
+};
+const Best = {
+  data: {},
+  load() { try { this.data = JSON.parse(localStorage.getItem('kokicilik-best') || '{}') || {}; } catch (e) { this.data = {}; } },
+  get(id) { return this.data[id] || 0; },
+  save(id, s) { if ((this.data[id] || 0) < s) { this.data[id] = s; try { localStorage.setItem('kokicilik-best', JSON.stringify(this.data)); } catch (e) { /* abaikan */ } } }
+};
+const Modal = {
+  open(html) {
+    const L = $('#modal-layer'); L.innerHTML = `<div class="backdrop">${html}</div>`;
+    const f = L.querySelector('[data-autofocus]'); if (f) setTimeout(() => { if (f.isConnected) f.focus({ preventScroll: true }); }, 60);
+  },
+  close() { const L = $('#modal-layer'); if (L) L.innerHTML = ''; },
+  isOpen() { return !!$('#modal-layer').firstElementChild; }
+};
+const Confetti = {
+  el: null,
+  burst(host) {
+    this.clear();
+    const c = document.createElement('div'); c.className = 'confetti';
+    const cols = ['#FF6B6B', '#FFD166', '#2EC4B6', '#FFB3C6', '#C88A55', '#7FE0D5'];
+    let s = '';
+    for (let i = 0; i < 70; i++) s += `<i style="left:${rnd(100)}%;width:${8 + rnd(8)}px;height:${10 + rnd(10)}px;background:${cols[i % cols.length]};border-radius:${i % 3 === 0 ? '50%' : '3px'};animation-duration:${(2.8 + Math.random() * 2.6).toFixed(2)}s;animation-delay:${(Math.random() * 1.8).toFixed(2)}s;--r:${rnd(360)}deg"></i>`;
+    c.innerHTML = s; host.appendChild(c); this.el = c;
+  },
+  clear() { if (this.el) { this.el.remove(); this.el = null; } }
+};
+function fit() {
+  const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+  const H = Math.round(Math.min(800, Math.max(720, 1280 * vh / vw)));
+  const s = Math.min(vw / 1280, vh / H), st = $('#stage');
+  st.style.height = H + 'px';
+  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  App.scale = s;
+}
+
+/* =========================================================
+   6. BERANDA (depan etalase toko roti)
+   ========================================================= */
+const Home = {
+  init() {
+    $('#home-canopy').innerHTML = canopySVG();
+    $('#home-etalase').innerHTML = etalaseSVG();
+    $('#sb-flow').innerHTML = STAGES.map((s, i) => (i ? IC.arrow : '') + `<span>${i + 1}. ${s}</span>`).join('');
+    const cards = $('#class-cards');
+    cards.innerHTML = CLASSES.map(c => `<button class="ccard k${c.id}" type="button" data-cls="${c.id}" aria-label="Masuk ${c.name}, ${c.role}">
+      <span class="cc-head"><span class="cc-role">${c.role}</span><span class="cc-stars" data-stars="${c.id}"></span></span>
+      <span class="cc-art">${classArt(c.id)}</span>
+      <span class="cc-body"><span class="cc-name">${c.name}</span><span class="cc-topics">${c.topics.map(t => `<span>${IC.check}${t}</span>`).join('')}</span><span class="cc-go">Buka resep belajar ${IC.play}</span></span>
+    </button>`).join('');
+    cards.addEventListener('click', e => { const b = e.target.closest('[data-cls]'); if (!b) return; SFX.click(); Resep.open(+b.dataset.cls); });
+    this.refresh();
+  },
+  refresh() {
+    CLASSES.forEach(c => {
+      const s = Best.get(c.id), el = $(`[data-stars="${c.id}"]`);
+      if (el) { el.innerHTML = times(3, i => `<span class="${i < s ? 'on' : ''}">${IC.star}</span>`); el.setAttribute('aria-label', `Bintang terbaik ${s} dari 3`); }
+    });
+  }
+};
+
+/* =========================================================
+   7. KOMPONEN DAPUR
+   ========================================================= */
+function segHTML(items, cur, attr) { return `<div class="seg" role="group">${items.map(([v, l]) => `<button class="seg-btn ${String(v) === String(cur) ? 'on' : ''}" type="button" data-${attr}="${v}">${l}</button>`).join('')}</div>`; }
+function stepperHTML(label, val, act) { return `<div class="stepper-n"><span class="sn-label">${label}</span><button class="sn-btn" type="button" data-act="${act}-" aria-label="Kurangi ${label}">−</button><b class="sn-val" data-val="${act}">${val}</b><button class="sn-btn" type="button" data-act="${act}+" aria-label="Tambah ${label}">+</button></div>`; }
+function setSeg(root, attr, val) { $$(`[data-${attr}]`, root).forEach(b => b.classList.toggle('on', b.getAttribute('data-' + attr) === String(val))); }
+
+/* ---- 7a. Meja saji nilai tempat: Rak 100, Kotak 10, Satuan 1 ---- */
+const PV_NAME = item => ({ r: 'Rak Ratusan', p: 'Kotak Puluhan', s: item === 'donat' ? 'Donat Satuan' : 'Roti Satuan' });
+const PV_ISI = { r: 'isi 100', p: 'isi 10', s: '1 buah' };
+const PV_VAL = { r: 100, p: 10, s: 1 };
+function compText(c, places, item) {
+  const parts = places.map(k => (k === 'r' ? `${c.r || 0} rak` : k === 'p' ? `${c.p || 0} kotak` : `${c.s || 0} ${item} satuan`));
+  return parts.length === 3 ? `${parts[0]}, ${parts[1]}, dan ${parts[2]}` : parts.join(' dan ');
+}
+function compChips(c, places, item) {
+  return `<div class="chips">${places.map(k => `<span class="chip">${placeIcon(k, item, 30)}× ${c[k] || 0}</span>`).join('')}</div>`;
+}
+function PVTable(h, cfg) {
+  const P = cfg.places, item = cfg.item, NM = PV_NAME(item);
+  const st = { r: 0, p: 0, s: 0, ...(cfg.start || {}) };
+  let locked = false;
+  h.meja.innerHTML = `<div class="meja np${P.length}"><div class="meja-top">${P.map(k => `<div class="zone z-${k}"><div class="zone-head">${placeIcon(k, item, 26)}<span>${NM[k]}</span></div><div class="zone-items" data-items="${k}"></div><div class="zone-count" data-count="${k}"></div></div>`).join('')}</div></div>`;
+  h.ctrl.innerHTML = P.map(k => `<div class="ctrl"><span class="ctrl-ico">${placeIcon(k, item, 46)}</span><span class="ctrl-txt"><b>${NM[k]}</b><small>${PV_ISI[k]}</small></span><button class="cbtn minus" type="button" data-pv="${k}-" aria-label="Kurangi 1 ${NM[k]}">−1</button><span class="ctrl-n" data-n="${k}">0</span><button class="cbtn plus" type="button" data-pv="${k}+" aria-label="Tambah 1 ${NM[k]}">+1</button></div>`).join('');
+  const countTxt = (k, n) => (k === 'r' ? `${n} rak` : k === 'p' ? `${n} kotak` : `${n} ${item} satuan`);
+  function itemsHTML(k, n, popLast) {
+    if (!n) return '<span class="zone-empty">kosong</span>';
+    const nw = i => (popLast && i === n - 1 ? ' new' : '');
+    if (k === 'r') return times(n, i => `<svg class="it rack${nw(i)}" aria-hidden="true"><use href="#sRack"/></svg>`);
+    if (k === 'p') return times(n, i => `<svg class="it box${nw(i)}" aria-hidden="true"><use href="#${boxSym(item)}"/></svg>`);
+    return times(n, i => `<svg class="it one ${item === 'donat' ? FLAV[i % FLAV.length] : ''}${nw(i)}" aria-hidden="true"><use href="#${onesSym(item)}"/></svg>`);
+  }
+  const dens = (k, n) => (k === 's' ? (n > 16 ? ' d2' : n > 10 ? ' d1' : '') : k === 'p' ? (n > 10 ? ' d2' : n > 5 ? ' d1' : '') : (n > 4 ? ' d1' : ''));
+  function renderRead() {
+    const T = totalOf(st), NN = { r: 'Rak', p: 'Kotak', s: cap(item) };
+    const terms = P.map(k => `${st[k]} ${NN[k]} (${st[k] * PV_VAL[k]})`).join(' + ');
+    const canon = P.every(k => st[k] <= 9);
+    let right;
+    if (st.s >= 10 && st.p < cfg.caps.p) right = `<div class="xchg">Ada ${st.s} ${item} satuan! 10 ${item} = 1 kotak. <button class="btn honey small" type="button" data-x="sp">Masukkan 10 ${item} ke 1 kotak</button></div>`;
+    else if (st.p >= 10 && P.includes('r') && st.r < cfg.caps.r) right = `<div class="xchg">Ada ${st.p} kotak! 10 kotak = 1 rak. <button class="btn honey small" type="button" data-x="pr">Masukkan 10 kotak ke 1 rak</button></div>`;
+    else if (!canon) right = '<div class="xchg">Tukar dulu supaya tiap tempat paling banyak 9.</div>';
+    else {
+      const d = digitsOf(T), cols = P.includes('r') ? ['r', 'p', 's'] : ['p', 's'], NMC = { r: 'Ratusan', p: 'Puluhan', s: 'Satuan' };
+      right = `<div class="pvchart" aria-label="Tabel nilai tempat">${cols.map((k, i) => { const higher = cols.slice(0, i).some(q => d[q] > 0); return `<div class="${d[k] === 0 && higher ? 'zero' : ''}"><small>${NMC[k]}</small><b>${d[k]}</b></div>`; }).join('')}</div>`;
+    }
+    h.read.innerHTML = `<div class="decomp">${terms} = <b>${T}</b></div>${right}`;
+  }
+  function render(ch) {
+    P.forEach(k => {
+      const zi = $(`[data-items="${k}"]`, h.meja);
+      zi.className = 'zone-items' + dens(k, st[k]);
+      zi.innerHTML = itemsHTML(k, st[k], ch && ch.k === k && ch.dir > 0);
+      $(`[data-count="${k}"]`, h.meja).textContent = countTxt(k, st[k]);
+      $(`[data-n="${k}"]`, h.ctrl).textContent = st[k];
+      $(`[data-pv="${k}-"]`, h.ctrl).disabled = locked || st[k] <= 0;
+      $(`[data-pv="${k}+"]`, h.ctrl).disabled = locked || st[k] >= cfg.caps[k];
+    });
+    if (h.read) renderRead();
+  }
+  h.ctrl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pv]'); if (!b || b.disabled || locked) return;
+    const k = b.dataset.pv[0], plus = b.dataset.pv[1] === '+';
+    if (plus) { if (st[k] >= cfg.caps[k]) return; st[k]++; SFX.pop(); } else { if (st[k] <= 0) return; st[k]--; SFX.back(); }
+    render({ k, dir: plus ? 1 : -1 });
+    if (cfg.onChange) cfg.onChange({ ...st }, { k, plus });
+  });
+  if (h.read) {
+    h.read.addEventListener('click', e => {
+      const b = e.target.closest('[data-x]'); if (!b || locked) return;
+      if (b.dataset.x === 'sp' && st.s >= 10 && st.p < cfg.caps.p) { st.s -= 10; st.p += 1; }
+      else if (b.dataset.x === 'pr' && st.p >= 10 && st.r < cfg.caps.r) { st.p -= 10; st.r += 1; }
+      else return;
+      SFX.pop(); render({ k: b.dataset.x === 'sp' ? 'p' : 'r', dir: 1 });
+      if (cfg.onChange) cfg.onChange({ ...st }, { x: b.dataset.x });
+    });
+  }
+  render();
+  return {
+    get: () => ({ ...st }),
+    lock(v) { locked = v; render(); },
+    highlight(key) { $$('.hl', h.ctrl).forEach(x => x.classList.remove('hl')); if (key) { const el = $(`[data-pv="${key}"]`, h.ctrl); if (el) el.classList.add('hl'); } }
+  };
+}
+
+/* ---- 7b. Mesin kasir: numpad 0–9 + Hapus ---- */
+function Register(host, cfg = {}) {
+  const max = cfg.max || 3; let val = '', locked = false;
+  host.innerHTML = `<div class="kasir"><div class="kasir-head">${IC.cashier}Mesin kasir</div><div class="kasir-screen" aria-live="polite"><span class="ks-val"></span></div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button class="key" type="button" data-k="${d}">${d}</button>`).join('')}<button class="key zero" type="button" data-k="0">0</button><button class="key del" type="button" data-k="del" aria-label="Hapus satu angka">Hapus</button></div></div>`;
+  const out = $('.ks-val', host), box = $('.kasir-screen', host);
+  function render() { out.innerHTML = val || '<span class="ks-ph">_</span>'; $$('.key', host).forEach(k => { k.disabled = locked; }); }
+  function press(k) {
+    if (locked) return false;
+    if (k === 'del') { if (!val) return false; val = val.slice(0, -1); SFX.back(); }
+    else { if (val.length >= max) { restartAnim(box, 'shake'); return false; } val = (val === '0' ? '' : val) + k; SFX.key(); }
+    render(); if (cfg.onChange) cfg.onChange(val, k); return true;
+  }
+  host.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled) return; press(b.dataset.k); });
+  render();
+  return {
+    value: () => val, press,
+    lock(v) { locked = v; render(); },
+    highlight(k) { $$('.key.hl', host).forEach(x => x.classList.remove('hl')); if (k) { const el = $(`[data-k="${k}"]`, host); if (el) el.classList.add('hl'); } }
+  };
+}
+
+/* ---- 7c. Nampan tambah & ambil (Kelas 1) ---- */
+function TrayOps(host, cfg) {
+  const demo = cfg.mode === 'demo';
+  let mode = 'plus', a = demo ? cfg.a : 6, b = 0, n = 15, t = 0, counting = false, counted = false;
+  host.innerHTML = `<div class="sim">
+    ${demo ? '' : `<div class="sim-row">${segHTML([['plus', 'Tambah ke nampan'], ['minus', 'Ambil roti']], mode, 'mode')}${stepperHTML('Roti awal', a, 's')}</div>`}
+    <div class="sim-row"><div class="trays"><div class="nampan" data-t="0"></div><div class="nampan" data-t="1"></div></div>${demo ? '<div class="oven-sheet"><span>Roti baru dari oven</span><div class="os-items"></div></div>' : ''}</div>
+    <div class="t-eq"></div>
+    <div class="sim-actions">${demo ? `<button class="btn" type="button" data-act="move">${IC.arrow} Pindahkan 1 roti</button>` : `<button class="btn" type="button" data-act="op"></button><button class="btn honey" type="button" data-act="count">${IC.play} Hitung satu per satu</button><button class="btn ghost" type="button" data-act="reset">${IC.reset} Ulangi</button>`}</div>
+  </div>`;
+  const trays = $$('.nampan', host), eq = $('.t-eq', host);
+  function slotsHTML(from) {
+    return times(10, j => {
+      const i = from + j; let inner = '', cls = '';
+      if (mode === 'plus') { if (i < a) { inner = food('sBun', 36); cls = 'full'; } else if (i < a + b) { inner = food('sStrawBun', 36); cls = 'full'; } }
+      else if (i < n - t) { inner = food('sBun', 36); cls = 'full'; }
+      else if (i < n) { inner = food('sBun', 36); cls = 'full gone'; }
+      return `<span class="slot ${cls}" data-i="${i}">${inner}<em class="cnt"></em></span>`;
+    });
+  }
+  function eqHTML() {
+    const res = mode === 'plus' ? a + b : n - t, show = counted || (demo && b === cfg.b);
+    return mode === 'plus'
+      ? `<span class="qn a">${a}</span><span class="qop">+</span><span class="qn b">${b}</span><span class="qop">=</span><span class="qn res${show ? ' show' : ''}">${show ? res : '?'}</span>`
+      : `<span class="qn a">${n}</span><span class="qop">−</span><span class="qn b">${t}</span><span class="qop">=</span><span class="qn res${show ? ' show' : ''}">${show ? res : '?'}</span>`;
+  }
+  function controls() {
+    if (demo) { const mv = $('[data-act="move"]', host); mv.disabled = b >= cfg.b; $('.os-items', host).innerHTML = times(cfg.b - b, () => food('sStrawBun', 34)) || '<span class="zone-empty" style="color:#FFE2B8">sudah dipindah semua</span>'; return; }
+    const op = $('[data-act="op"]', host);
+    op.innerHTML = mode === 'plus' ? `${IC.arrow} Tambah 1 roti` : `${IC.back} Ambil 1 roti`;
+    op.disabled = counting || (mode === 'plus' ? a + b >= 20 : t >= n - 1);
+    $('[data-act="count"]', host).disabled = counting; $('[data-act="reset"]', host).disabled = counting;
+    $('[data-val="s"]', host).textContent = mode === 'plus' ? a : n;
+    $('[data-act="s-"]', host).disabled = counting || (mode === 'plus' ? a <= 1 : n <= 2);
+    $('[data-act="s+"]', host).disabled = counting || (mode === 'plus' ? a >= 15 : n >= 20);
+    $$('.seg-btn', host).forEach(x => { x.disabled = counting; });
+  }
+  function render(popIdx = -1) {
+    trays.forEach((tr, k) => { tr.innerHTML = slotsHTML(k * 10); });
+    if (popIdx >= 0) { const el = $(`.slot[data-i="${popIdx}"]`, host); if (el) el.classList.add('pop'); }
+    eq.innerHTML = eqHTML(); controls();
+  }
+  function op() {
+    if (counting) return;
+    counted = false;
+    if (mode === 'plus') {
+      if (a + b >= 20) { cfg.say('Nampan sudah penuh: 20 roti! Tekan <b>Ulangi</b> untuk mencoba lagi.', 'think'); return; }
+      b++; render(a + b - 1); SFX.pop();
+      cfg.say(`${a} roti + ${b} roti baru. Berapa semuanya? Tekan <b>Hitung satu per satu</b>!`, 'explain');
+    } else {
+      if (t >= n - 1) { cfg.say('Sisakan minimal 1 roti, ya! Tekan <b>Hitung satu per satu</b>.', 'think'); return; }
+      t++; render(); SFX.back();
+      cfg.say(`Tadi ada ${n} roti, diambil ${t}. Berapa yang <b>tersisa</b>? Tekan <b>Hitung satu per satu</b>!`, 'explain');
+    }
+  }
+  function count() {
+    if (counting) return;
+    counting = true; counted = false; render();
+    const total = mode === 'plus' ? a + b : n - t, said = [];
+    for (let k = 0; k < total; k++) {
+      cfg.T.set(() => {
+        const el = $(`.slot[data-i="${k}"]`, host); if (!el) return;
+        el.classList.add('counted'); $('.cnt', el).textContent = k + 1;
+        SFX.tick(k); said.push(k + 1); cfg.say(`Ayo hitung: ${said.join(', ')}…`, 'explain');
+      }, 200 + k * 330);
+    }
+    cfg.T.set(() => {
+      counting = false; counted = true; eq.innerHTML = eqHTML(); controls(); SFX.ding(2);
+      cfg.say(mode === 'plus' ? `Semuanya ada <b>${total}</b> roti! Jadi ${a} + ${b} = <b>${total}</b>.` : `Tersisa <b>${total}</b> roti! Jadi ${n} − ${t} = <b>${total}</b>.`, 'cheer');
+      if (cfg.onAct) cfg.onAct(mode === 'plus' ? (b > 0 ? 'add' : '') : (t > 0 ? 'sub' : ''));
+    }, 200 + total * 330 + 120);
+  }
+  function setMode(m) {
+    if (counting) return;
+    mode = m; counted = false; b = 0; t = 0; setSeg(host, 'mode', m); render();
+    cfg.say(m === 'plus' ? `<b>Menambah</b> artinya menggabungkan. Ada ${a} roti di nampan. Tekan <b>Tambah 1 roti</b>!` : `<b>Mengurangi</b> artinya mengambil. Ada ${n} roti. Tekan <b>Ambil 1 roti</b>!`, 'explain');
+  }
+  host.addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn || btn.disabled) return;
+    if (btn.dataset.mode) { if (btn.dataset.mode !== mode) { SFX.click(); setMode(btn.dataset.mode); } return; }
+    switch (btn.dataset.act) {
+      case 'move':
+        if (b >= cfg.b) return;
+        b++; render(a + b - 1); SFX.pop();
+        if (cfg.onAct) cfg.onAct('move', b);
+        break;
+      case 'op': op(); break;
+      case 'count': count(); break;
+      case 'reset': SFX.back(); counted = false; b = 0; t = 0; render(); cfg.say('Nampan diulang. Ayo coba lagi!', 'smile'); break;
+      case 's-': case 's+': {
+        if (counting) return;
+        const d = btn.dataset.act === 's+' ? 1 : -1; counted = false;
+        if (mode === 'plus') { a = Math.max(1, Math.min(15, a + d)); b = 0; } else { n = Math.max(2, Math.min(20, n + d)); t = 0; }
+        SFX.click(); render();
+        cfg.say(mode === 'plus' ? `Roti awal: <b>${a}</b>. Sekarang tambahkan roti baru!` : `Roti awal: <b>${n}</b>. Sekarang coba ambil beberapa!`, 'smile');
+        break;
+      }
+    }
+  });
+  render();
+  return { highlight(act) { $$('.hl', host).forEach(x => x.classList.remove('hl')); if (act) { const el = $(`[data-act="${act}"]`, host); if (el) el.classList.add('hl'); } } };
+}
+
+/* ---- 7d. Hitung bersusun: menyimpan & meminjam (Kelas 2) ---- */
+function boardHTML(s) {
+  const a1 = s.a % 10, a10 = Math.floor(s.a / 10), b1 = s.b % 10, b10 = Math.floor(s.b / 10);
+  let annT = '', annO = '', xT = '', xO = '', r1 = '', r10 = '';
+  if (s.t === 'add') {
+    const sum1 = a1 + b1, carry = sum1 >= 10 ? 1 : 0;
+    if (s.carried) annT = '<span class="carry">1</span>';
+    if (s.onesDone && (!carry || s.carried)) r1 = sum1 % 10;
+    if (s.tensDone) r10 = a10 + b10 + carry;
+  } else {
+    if (s.borrowed) { annT = a10 - 1; annO = a1 + 10; xT = ' x'; xO = ' x'; }
+    if (s.onesDone) r1 = (s.borrowed ? a1 + 10 : a1) - b1;
+    if (s.tensDone) r10 = (s.borrowed ? a10 - 1 : a10) - b10;
+  }
+  return `<div class="board" role="img" aria-label="Papan hitung bersusun ${s.a} ${s.t === 'add' ? 'tambah' : 'kurang'} ${s.b}">
+    <span></span><span class="bd-h">Puluhan</span><span class="bd-h">Satuan</span>
+    <span></span><span class="ann">${annT}</span><span class="ann">${annO}</span>
+    <span></span><span class="dg${xT}">${a10}</span><span class="dg${xO}">${a1}</span>
+    <span class="bd-op">${s.t === 'add' ? '+' : '−'}</span><span class="dg">${b10}</span><span class="dg">${b1}</span>
+    <span class="bd-line"></span>
+    <span></span><span class="dg res">${r10}</span><span class="dg res">${r1}</span>
+  </div>`;
+}
+function ColumnCalc(host, cfg) {
+  const demo = cfg.mode === 'demo';
+  const PROBS = { add: [[36, 25], [48, 27], [35, 23]], sub: [[53, 28], [61, 34], [58, 23]] };
+  let kind = demo ? 'add' : 'add', pi = 0, s;
+  const LBL = { add: { ones: 'Gabung satuan', carry: 'Simpan 1 kotak', tens: 'Gabung puluhan' }, sub: { borrow: 'Buka 1 kotak (pinjam)', ones: 'Ambil satuan', tens: 'Ambil puluhan' } };
+  host.innerHTML = `<div class="sim">
+    ${demo ? '' : `<div class="sim-row">${segHTML([['add', 'Menyimpan (+)'], ['sub', 'Meminjam (−)']], kind, 'mode')}<span class="cc-prob"></span><button class="btn ghost small" type="button" data-act="next">${IC.reset} Soal lain</button></div>`}
+    <div class="cc-main"><div class="cc-board"></div><div class="cc-meja"></div></div>
+    <div class="cc-note"></div>
+    <div class="sim-actions cc-acts"></div>
+  </div>`;
+  function load() {
+    const [a, b] = demo ? [cfg.a, cfg.b] : PROBS[kind][pi];
+    s = { t: kind, a, b, borrowed: false, onesDone: false, carried: false, tensDone: false };
+  }
+  function nextAct() {
+    const a1 = s.a % 10, b1 = s.b % 10;
+    if (s.t === 'add') { if (!s.onesDone) return 'ones'; if (a1 + b1 >= 10 && !s.carried) return 'carry'; if (!s.tensDone) return 'tens'; return null; }
+    if (a1 < b1 && !s.borrowed) return 'borrow'; if (!s.onesDone) return 'ones'; if (!s.tensDone) return 'tens'; return null;
+  }
+  const boxes = (n, cls = '') => times(n, () => `<svg class="it box ${cls}" aria-hidden="true"><use href="#sBoxR"/></svg>`);
+  const buns = (n, cls = '') => times(n, () => `<svg class="it one ${cls}" aria-hidden="true"><use href="#sBun"/></svg>`);
+  function mejaHTML() {
+    const a1 = s.a % 10, a10 = Math.floor(s.a / 10), b1 = s.b % 10, b10 = Math.floor(s.b / 10);
+    const head = '<span class="ccm-h"></span><span class="ccm-h">Puluhan (kotak)</span><span class="ccm-h">Satuan (roti)</span>';
+    if (s.t === 'add') {
+      const sum1 = a1 + b1, carry = s.carried ? 1 : 0;
+      const resOnes = s.onesDone ? (s.carried ? sum1 - 10 : sum1) : 0;
+      return `<div class="ccm">${head}
+        <span class="ccm-l">${s.a}</span><div class="ccm-t">${boxes(a10, s.tensDone ? 'moved' : '')}</div><div class="ccm-o">${buns(a1, s.onesDone ? 'moved' : '')}</div>
+        <span class="ccm-l">+ ${s.b}</span><div class="ccm-t">${boxes(b10, s.tensDone ? 'moved' : '')}</div><div class="ccm-o">${buns(b1, s.onesDone ? 'moved' : '')}</div>
+        <span class="ccm-l res">Hasil</span><div class="ccm-t ccm-row-res">${boxes(carry, 'carry')}${s.tensDone ? boxes(a10 + b10) : ''}</div><div class="ccm-o ccm-row-res">${buns(resOnes)}</div>
+      </div>`;
+    }
+    const baseT = s.borrowed ? a10 - 1 : a10, baseO = s.borrowed ? a1 + 10 : a1;
+    const stokT = baseT - (s.tensDone ? b10 : 0), stokO = baseO - (s.onesDone ? b1 : 0);
+    const fresh = s.borrowed ? Math.min(10, stokO) : 0;
+    return `<div class="ccm">${head}
+      <span class="ccm-l">${s.tensDone ? 'Sisa' : 'Stok'}</span><div class="ccm-t">${boxes(stokT)}</div><div class="ccm-o">${buns(stokO - fresh)}${buns(fresh, 'fresh')}</div>
+      <span class="ccm-l">Terjual</span><div class="ccm-t">${s.tensDone ? boxes(b10, 'moved') : ''}</div><div class="ccm-o">${s.onesDone ? buns(b1, 'moved') : ''}</div>
+    </div>`;
+  }
+  function render() {
+    const prob = $('.cc-prob', host); if (prob) prob.textContent = `${s.a} ${s.t === 'add' ? '+' : '−'} ${s.b}`;
+    $('.cc-board', host).innerHTML = boardHTML(s);
+    $('.cc-meja', host).innerHTML = mejaHTML();
+    const nx = nextAct(), acts = Object.keys(LBL[s.t]).filter(k => !((k === 'carry' && (s.a % 10) + (s.b % 10) < 10) || (k === 'borrow' && (s.a % 10) >= (s.b % 10))));
+    $('.cc-acts', host).innerHTML = acts.map(k => `<button class="btn${k === nx ? '' : ' ghost'}" type="button" data-step="${k}"${k === nx ? '' : ' disabled'}>${LBL[s.t][k]}</button>`).join('') + (demo ? '' : `<button class="btn ghost" type="button" data-act="again">${IC.reset} Ulangi</button>`);
+    $('.cc-note', host).innerHTML = nx === null ? `<b>${s.a} ${s.t === 'add' ? '+' : '−'} ${s.b} = ${s.t === 'add' ? s.a + s.b : s.a - s.b}</b> selesai!` : '';
+  }
+  function act(k) {
+    const a1 = s.a % 10, a10 = Math.floor(s.a / 10), b1 = s.b % 10, b10 = Math.floor(s.b / 10);
+    if (k !== nextAct()) return;
+    let msg = '';
+    if (s.t === 'add') {
+      if (k === 'ones') { s.onesDone = true; const sm = a1 + b1; msg = `Satuan: ${a1} + ${b1} = <b>${sm}</b>.` + (sm >= 10 ? ' Lebih dari 9! 10 roti dimasukkan ke 1 kotak: tekan <b>Simpan 1 kotak</b>.' : ` Tulis ${sm} di satuan. Lanjut <b>Gabung puluhan</b>.`); }
+      if (k === 'carry') { s.carried = true; msg = `10 roti masuk 1 kotak. Tulis <b>${a1 + b1 - 10}</b> di satuan, simpan <b>1</b> di puluhan.`; }
+      if (k === 'tens') { s.tensDone = true; const c = a1 + b1 >= 10 ? 1 : 0; msg = `Puluhan: ${a10} + ${b10}${c ? ' + 1 (simpanan)' : ''} = <b>${a10 + b10 + c}</b>. Hasilnya <b>${s.a + s.b}</b>!`; }
+    } else {
+      if (k === 'borrow') { s.borrowed = true; msg = `${a1} − ${b1} tidak bisa. Buka 1 kotak: puluhan jadi <b>${a10 - 1}</b>, satuan jadi <b>${a1 + 10}</b>.`; }
+      if (k === 'ones') { s.onesDone = true; const o = s.borrowed ? a1 + 10 : a1; msg = `Satuan: ${o} − ${b1} = <b>${o - b1}</b>.`; }
+      if (k === 'tens') { s.tensDone = true; const tt = s.borrowed ? a10 - 1 : a10; msg = `Puluhan: ${tt} − ${b10} = <b>${tt - b10}</b>. Sisanya <b>${s.a - s.b}</b>!`; }
+    }
+    SFX.pop(); render();
+    const fin = nextAct() === null;
+    cfg.say(msg, fin ? 'cheer' : 'explain');
+    if (fin) SFX.ding(2);
+    if (cfg.onAct) cfg.onAct(k, fin ? s.t : '');
+  }
+  host.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.step) { act(b.dataset.step); return; }
+    if (b.dataset.mode) { if (b.dataset.mode !== kind) { SFX.click(); kind = b.dataset.mode; pi = 0; setSeg(host, 'mode', kind); load(); render(); cfg.say(kind === 'add' ? 'Penjumlahan bersusun: mulai dari <b>satuan</b>. Kalau lebih dari 9, <b>simpan</b> 1 kotak ke puluhan.' : 'Pengurangan bersusun: mulai dari <b>satuan</b>. Kalau tidak cukup, <b>pinjam</b> dengan membuka 1 kotak.', 'explain'); } return; }
+    if (b.dataset.act === 'next') { SFX.click(); pi = (pi + 1) % PROBS[kind].length; load(); render(); cfg.say(`Soal baru: <b>${s.a} ${kind === 'add' ? '+' : '−'} ${s.b}</b>. Mulai dari satuan, ya!`, 'explain'); }
+    if (b.dataset.act === 'again') { SFX.back(); load(); render(); cfg.say('Ulangi dari awal. Satuan dulu, lalu puluhan.', 'smile'); }
+  });
+  load(); render();
+  return { highlight(k) { $$('.hl', host).forEach(x => x.classList.remove('hl')); if (k) { const el = $(`[data-step="${k}"]`, host); if (el) el.classList.add('hl'); } } };
+}
+
+/* ---- 7e. Susun paket (×) & bagi ke piring (:) (Kelas 3) ---- */
+function MultDiv(host, cfg) {
+  const demo = cfg.mode === 'demo';
+  const DIVS = [{ t: 12, p: 3 }, { t: 20, p: 4 }, { t: 15, p: 5 }, { t: 18, p: 3 }, { t: 16, p: 2 }];
+  let mode = 'mul', B = demo ? cfg.g : 3, E = demo ? cfg.e : 4, packed = 0, di = 0, bowl = 0, plates = [], rounds = 0;
+  host.innerHTML = `<div class="sim">${demo ? '' : `<div class="sim-row">${segHTML([['mul', 'Susun paket (×)'], ['div', 'Bagi ke piring (:)']], mode, 'mode')}</div>`}<div class="md-body" style="display:flex;flex-direction:column;align-items:center;gap:14px"></div></div>`;
+  const body = $('.md-body', host);
+  function loadDiv() { const P = DIVS[di]; bowl = P.t; plates = Array(P.p).fill(0); rounds = 0; }
+  function renderMul() {
+    body.innerHTML = `${demo ? '' : `<div class="sim-row">${stepperHTML('Jumlah kotak', B, 'b')}${stepperHTML('Isi tiap kotak', E, 'e')}</div>`}
+      <div class="md-boxes">${times(B, i => (i < packed
+        ? `<div class="pk"><div class="pkbox${i === packed - 1 ? ' new' : ''}"><div class="lid"><span>isi ${E}</span></div><div class="in">${times(E, j => donut(20, j))}</div></div><span class="pk-run">${i === 0 ? E : `${E * i} + ${E} = ${E * (i + 1)}`}</span></div>`
+        : `<div class="pk"><div class="pkbox empty"><div class="lid"><span>kotak ${i + 1}</span></div><div class="in">belum diisi</div></div><span class="pk-run"></span></div>`))}</div>
+      <div class="md-eq"><span class="qn a">${B} × ${E}</span><span class="qop">=</span><span class="qn">${Array(B).fill(E).join(' + ')}</span><span class="qop">=</span><span class="qn res${packed === B ? ' show' : ''}">${packed === B ? B * E : '?'}</span></div>
+      <div class="sim-actions"><button class="btn" type="button" data-act="pack"${packed >= B ? ' disabled' : ''}>${IC.play} Susun 1 kotak</button>${demo ? '' : `<button class="btn ghost" type="button" data-act="reset">${IC.reset} Ulangi</button>`}</div>`;
+    if (!demo) {
+      $('[data-act="b-"]', body).disabled = B <= 1; $('[data-act="b+"]', body).disabled = B >= 5;
+      $('[data-act="e-"]', body).disabled = E <= 1; $('[data-act="e+"]', body).disabled = E >= 6;
+    }
+  }
+  function renderDiv() {
+    const P = DIVS[di], k = P.t / P.p;
+    body.innerHTML = `<div class="sim-row"><span class="cc-prob">${P.t} donat dibagi rata ke ${P.p} piring</span><button class="btn ghost small" type="button" data-act="nextdiv">${IC.reset} Soal lain</button></div>
+      <div class="md-share"><div class="bowl"><div class="bowl-in">${bowl ? times(bowl, i => donut(22, i)) : '<span class="zone-empty">habis!</span>'}</div><small>Sisa di nampan: ${bowl}</small></div>
+      <div class="plates">${plates.map((c, i) => `<div class="plate"><div class="plate-in">${times(c, j => `<svg class="it one ${FLAV[j % FLAV.length]}" aria-hidden="true"><use href="#sDonut"/></svg>`)}</div><small>Piring ${i + 1}: ${c}</small></div>`).join('')}</div></div>
+      <div class="md-eq"><span class="qn a">${P.t} : ${P.p}</span><span class="qop">=</span><span class="qn res${bowl === 0 ? ' show' : ''}">${bowl === 0 ? k : '?'}</span></div>
+      <div class="sim-actions"><button class="btn" type="button" data-act="deal"${bowl === 0 ? ' disabled' : ''}>${IC.play} Bagikan 1 putaran</button><button class="btn ghost" type="button" data-act="reset">${IC.reset} Ulangi</button></div>`;
+  }
+  const render = () => (mode === 'mul' ? renderMul() : renderDiv());
+  host.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.mode) { if (b.dataset.mode !== mode) { SFX.click(); mode = b.dataset.mode; setSeg(host, 'mode', mode); if (mode === 'div') loadDiv(); else packed = 0; render(); cfg.say(mode === 'mul' ? '<b>Perkalian</b> = tambah berulang. Atur kotak dan isinya, lalu tekan <b>Susun 1 kotak</b>!' : '<b>Pembagian</b> = bagi rata. Tekan <b>Bagikan 1 putaran</b>: tiap piring dapat 1 donat bergiliran.', 'explain'); } return; }
+    switch (b.dataset.act) {
+      case 'pack': {
+        if (packed >= B) return;
+        packed++; SFX.pop(); render();
+        const fin = packed === B;
+        cfg.say(fin ? `<b>${B} × ${E}</b> = ${Array(B).fill(E).join(' + ')} = <b>${B * E}</b> donat!` : (packed === 1 ? `Kotak 1: <b>${E}</b> donat.` : `Kotak ${packed}: ${E * (packed - 1)} + ${E} = <b>${E * packed}</b>.`), fin ? 'cheer' : 'explain');
+        if (fin) SFX.ding(2);
+        if (cfg.onAct) cfg.onAct('pack', packed, fin ? 'mul' : '');
+        break;
+      }
+      case 'deal': {
+        if (!bowl) return;
+        plates = plates.map(c => { if (bowl > 0) { bowl--; return c + 1; } return c; });
+        rounds++; SFX.pop(); render();
+        const P = DIVS[di], fin = bowl === 0;
+        cfg.say(fin ? `Habis! Tiap piring dapat <b>${P.t / P.p}</b> donat. Jadi ${P.t} : ${P.p} = <b>${P.t / P.p}</b>. Cek: ${P.p} × ${P.t / P.p} = ${P.t}.` : `Putaran ${rounds}: tiap piring dapat 1 donat. Sekarang tiap piring berisi <b>${plates[0]}</b>.`, fin ? 'cheer' : 'explain');
+        if (fin) { SFX.ding(2); if (cfg.onAct) cfg.onAct('deal', rounds, 'div'); }
+        break;
+      }
+      case 'nextdiv': SFX.click(); di = (di + 1) % DIVS.length; loadDiv(); render(); cfg.say(`Soal baru: <b>${DIVS[di].t} donat</b> untuk <b>${DIVS[di].p} piring</b>.`, 'explain'); break;
+      case 'reset': SFX.back(); if (mode === 'mul') packed = 0; else loadDiv(); render(); cfg.say('Diulang. Ayo coba lagi!', 'smile'); break;
+      case 'b-': case 'b+': case 'e-': case 'e+': {
+        const d = b.dataset.act[1] === '+' ? 1 : -1;
+        if (b.dataset.act[0] === 'b') B = Math.max(1, Math.min(5, B + d)); else E = Math.max(1, Math.min(6, E + d));
+        packed = 0; SFX.click(); render();
+        cfg.say(`${B} kotak, masing-masing ${E} donat. Ditulis <b>${B} × ${E}</b>. Tekan <b>Susun 1 kotak</b>!`, 'explain');
+        break;
+      }
+    }
+  });
+  loadDiv(); render();
+  return { highlight(act) { $$('.hl', host).forEach(x => x.classList.remove('hl')); if (act) { const el = $(`[data-act="${act}"]`, host); if (el) el.classList.add('hl'); } } };
+}
+/* =========================================================
+   8. TAHAP 1: RESEP BELAJAR (2 kartu materi interaktif)
+   ========================================================= */
+const Resep = {
+  cls: null, tab: 'A', tasks: { A: new Set(), B: new Set() }, tok: 0, el: {},
+  init() {
+    this.el = { tabs: $('#rs-tabs'), title: $('#rs-title'), sub: $('#rs-sub'), body: $('#rs-body'), say: $('#rs-say'), tasks: $('#rs-tasks'), note: $('#rs-note'), demoBtn: $('[data-rs="demo"]'), chef: null };
+    $('#scr-resep').addEventListener('click', e => {
+      const b = e.target.closest('[data-rs]'); if (!b || b.disabled) return;
+      if (b.dataset.rs === 'tab') { if (b.dataset.t !== this.tab) { SFX.click(); this.mount(b.dataset.t); } }
+      else if (b.dataset.rs === 'demo') { SFX.click(); Demo.open(this.cls); }
+      else if (b.dataset.rs === 'skip') { SFX.click(); Toko.open(this.cls); }
+    });
+  },
+  open(clsId) {
+    Flow.set(clsId); this.cls = clsId; this.tasks = { A: new Set(), B: new Set() };
+    App.go('resep');
+    this.el.chef = $('#rs-chef .chef');
+    this.mount('A');
+  },
+  say(html, mood = 'explain') { const s = this.el.say; s.innerHTML = html; restartAnim(s, 'pop'); setMood(this.el.chef, mood); },
+  mount(t) {
+    PartT.clearAll();
+    this.tab = t; const tok = ++this.tok, c = CLS(this.cls);
+    const live = () => this.tok === tok && App.cur === 'resep';
+    const say = (h, m) => { if (live()) this.say(h, m); };
+    const done = id => { if (live()) this.taskDone(t, id); };
+    const root = document.createElement('div');
+    root.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column';
+    this.el.body.replaceChildren(root);
+    if (t === 'A') {
+      this.el.title.textContent = 'Nilai Tempat di Dapur';
+      this.el.sub.textContent = c.places.includes('r') ? 'Rak ratusan (100), kotak puluhan (10), dan roti satuan (1)' : `Kotak puluhan (isi 10) dan ${c.item} satuan (1)`;
+      root.innerHTML = `<div class="sim" style="gap:12px"><div class="pv-meja-host" style="width:100%;flex:1;min-height:0;display:flex"></div><div class="pv-ctrl row np${c.places.length}"></div><div class="pv-read"></div></div>`;
+      PVTable({ meja: $('.pv-meja-host', root), ctrl: $('.pv-ctrl', root), read: $('.pv-read', root) },
+        { places: c.places, caps: c.caps, item: c.item, start: c.resepA.start, onChange: (st, info) => this.onPV(st, info, say, done) });
+      const intro = {
+        1: 'Di dapurku, <b>1 kotak puluhan berisi 10 donat</b>. Donat lainnya ditaruh satuan. Tekan <b>+1</b> dan <b>−1</b>, lalu lihat angkanya!',
+        2: 'Angka dua digit = <b>puluhan</b> (kotak isi 10) + <b>satuan</b>. Ubah kotak dan roti, lalu lihat angkanya berubah!',
+        3: '<b>1 rak = 100 roti</b>, 1 kotak = 10 roti, 1 roti = 1. Coba susun angka tiga digit!'
+      }[c.id];
+      this.say(intro, 'explain');
+    } else {
+      const B = c.resepB;
+      this.el.title.textContent = B.title; this.el.sub.textContent = B.sub;
+      if (B.kind === 'tray') {
+        TrayOps(root, { mode: 'learn', say, T: PartT, onAct: k => { if (k === 'add' || k === 'sub') done(k); } });
+        this.say('Ayo berhitung di nampan! <b>Menambah</b> artinya menggabungkan roti. Tekan <b>Tambah 1 roti</b>, lalu <b>Hitung satu per satu</b>!', 'explain');
+      } else if (B.kind === 'column') {
+        ColumnCalc(root, { mode: 'learn', say, onAct: (k, fin) => { if (fin) done(fin); } });
+        this.say('Hitung bersusun selalu mulai dari <b>satuan</b>. Kalau satuannya lebih dari 9, <b>simpan</b> 1 kotak ke puluhan. Tekan tombol yang menyala!', 'explain');
+      } else {
+        MultDiv(root, { mode: 'learn', say, onAct: (k, n, fin) => { if (fin) done(fin); } });
+        this.say('<b>Perkalian</b> = tambah berulang. Tekan <b>Susun 1 kotak</b> sampai semua kotak terisi!', 'explain');
+      }
+    }
+    this.renderTabs(); this.renderTasks();
+  },
+  onPV(st, info, say, done) {
+    const c = CLS(this.cls), it = c.item, T = totalOf(st);
+    let msg;
+    if (info.x === 'sp') { msg = `10 ${it} satuan masuk ke 1 kotak puluhan. Jumlahnya tetap <b>${T}</b>, tapi susunannya lebih rapi!`; done('x'); }
+    else if (info.x === 'pr') msg = `10 kotak masuk ke 1 rak ratusan. Jumlahnya tetap <b>${T}</b>!`;
+    else if (info.k === 'r') msg = info.plus ? `1 rak berisi 100 roti. Sekarang ada ${st.r} rak = <b>${st.r * 100}</b> roti.` : `Rak berkurang. Sekarang ${st.r} rak = ${st.r * 100} roti.`;
+    else if (info.k === 'p') msg = info.plus ? `1 kotak berisi 10 ${it}. Sekarang ada ${st.p} kotak = <b>${st.p * 10}</b> ${it}.` : `Kotak berkurang. Sekarang ${st.p} kotak = ${st.p * 10} ${it}.`;
+    else if (st.s >= 10) msg = st.p < c.caps.p ? `Wah, sudah <b>${st.s} ${it} satuan</b>! Setiap 10 ${it} bisa dimasukkan ke 1 kotak. Tekan <b>Masukkan 10 ${it} ke 1 kotak</b>.` : `Sudah ${st.s} ${it} satuan, tapi kotaknya sudah penuh. Kurangi ${it} satuan sampai 9 atau kurang, ya.`;
+    else msg = `${st.s} ${it} satuan. Jumlah semuanya <b>${T}</b>.`;
+    if (c.places.includes('r') && st.r > 0 && st.p === 0 && st.s > 0) { msg += ` Tidak ada kotak? Tulis <b>0</b> di tempat puluhan: <b>${T}</b>.`; done('zero'); }
+    if (info.k === 'p' && info.plus) done('p');
+    if (info.k === 'r' && info.plus) done('r');
+    if (c.id === 2 && T > 50 && st.s <= 9) done('big');
+    say(msg, st.s >= 10 || st.p >= 10 ? 'think' : 'explain');
+  },
+  allDone() { const c = CLS(this.cls); return c.resepA.tasks.every(t => this.tasks.A.has(t.id)) && c.resepB.tasks.every(t => this.tasks.B.has(t.id)); },
+  taskDone(tab, id) {
+    const c = CLS(this.cls), list = tab === 'A' ? c.resepA.tasks : c.resepB.tasks;
+    if (!list.some(t => t.id === id) || this.tasks[tab].has(id)) return;
+    this.tasks[tab].add(id); SFX.ding(this.tasks[tab].size);
+    this.renderTasks(); this.renderTabs();
+    restartAnim($(`#rs-tasks li[data-id="${tab}-${id}"]`), 'just');
+    if (this.allDone()) {
+      const tok = this.tok;
+      PartT.set(() => { if (this.tok === tok) this.say('Semua resep sudah dicoba, hebat! Tekan <b>Lanjut ke Demo Dapur</b> untuk latihan bersama.', 'cheer'); }, 1600);
+    }
+  },
+  renderTabs() {
+    const c = CLS(this.cls), ok = t => (t === 'A' ? c.resepA.tasks : c.resepB.tasks).every(x => this.tasks[t].has(x.id));
+    this.el.tabs.innerHTML = [['A', 'Nilai Tempat di Dapur'], ['B', 'Operasi Hitung Pesanan']].map(([t, l]) => `<button class="rtab ${t === this.tab ? 'on' : ''} ${ok(t) ? 'ok' : ''}" type="button" data-rs="tab" data-t="${t}"><i>${ok(t) ? IC.check : t}</i>${l}</button>`).join('');
+    const all = this.allDone();
+    this.el.demoBtn.classList.toggle('pulse', all);
+    this.el.note.textContent = all ? 'Resep sudah dicoba semua!' : 'Coba tugas di kiri, lalu lanjut ke demo.';
+  },
+  renderTasks() {
+    const c = CLS(this.cls);
+    const row = (tab, t) => `<li data-id="${tab}-${t.id}" class="${this.tasks[tab].has(t.id) ? 'done' : ''}"><span class="chk">${IC.check}</span><span>${t.t}</span></li>`;
+    this.el.tasks.innerHTML = `<li class="grp">Kartu A</li>${c.resepA.tasks.map(t => row('A', t)).join('')}<li class="grp">Kartu B</li>${c.resepB.tasks.map(t => row('B', t)).join('')}`;
+  }
+};
+
+/* =========================================================
+   9. TAHAP 2: DEMO DAPUR (2 contoh terpandu, tidak memengaruhi skor)
+   ========================================================= */
+function pvNext(st, target, places) {
+  for (const k of places) {
+    if ((st[k] || 0) < target[k]) return { key: k + '+', k, need: target[k] - (st[k] || 0), dir: 1 };
+    if ((st[k] || 0) > target[k]) return { key: k + '-', k, need: (st[k] || 0) - target[k], dir: -1 };
+  }
+  return { key: 'serve' };
+}
+const Demo = {
+  cls: null, idx: 0, ok: [false, false], tok: 0, el: {}, reg: null, comp: null, pv: null, op: null,
+  init() {
+    this.el = { say: $('#dm-say'), ticket: $('#dm-ticket'), prog: $('#dm-prog'), body: $('#dm-body') };
+    $('#scr-demo').addEventListener('click', e => {
+      const b = e.target.closest('[data-dm]'); if (!b || b.disabled) return;
+      switch (b.dataset.dm) {
+        case 'skip': SFX.click(); Toko.open(this.cls); break;
+        case 'next': SFX.click(); this.mount(1); break;
+        case 'open': SFX.bell(); Toko.open(this.cls); break;
+        case 'serve': this.serve(); break;
+      }
+    });
+  },
+  open(clsId) {
+    Flow.set(clsId); Flow.done[0] = true;
+    this.cls = clsId; this.ok = [false, false];
+    App.go('demo');
+    this.chef = $('#dm-chef .chef');
+    this.mount(0);
+  },
+  live() { return App.cur === 'demo'; },
+  say(html, mood = 'explain') { const s = this.el.say; s.innerHTML = html; restartAnim(s, 'pop'); setMood(this.chef, mood); },
+  mount(i) {
+    PartT.clearAll();
+    this.idx = i; this.tok++; this.reg = null; this.comp = null; this.pv = null; this.op = null;
+    const c = CLS(this.cls), d = c.demos[i];
+    this.el.prog.innerHTML = `<span>Contoh ${i + 1} dari 2</span>${times(2, k => `<span class="dm-dot ${this.ok[k] ? 'ok' : k === i ? 'cur' : ''}"></span>`)}<span style="margin-left:6px;color:var(--ink3);font-size:15px">Latihan ini tidak memengaruhi skor</span>`;
+    this.el.ticket.innerHTML = `<small>Kertas pesanan latihan</small><b>${d.ticket}</b>`;
+    this.el.body.innerHTML = `<div class="dm-work"><div class="dm-left"></div><div class="dm-right"></div></div>`;
+    if (d.kind === 'pv') this.mountPV(c, d); else this.mountOP(c, d);
+  },
+  serveBtn(disabled) { return `<button class="btn honey big serve" type="button" data-dm="serve"${disabled ? ' disabled' : ''}>Sajikan Pesanan! ${IC.serve}</button>`; },
+  mountPV(c, d) {
+    const left = $('.dm-left', this.el.body), right = $('.dm-right', this.el.body);
+    left.innerHTML = '<div class="dm-meja" style="flex:1;min-height:0;display:flex"></div>';
+    right.innerHTML = `<div class="pv-ctrl"></div>${this.serveBtn(false)}`;
+    const target = digitsOf(d.n), NM = PV_NAME(c.item), PN = { r: 'ratusan', p: 'puluhan', s: 'satuan' };
+    const tbl = PVTable({ meja: $('.dm-meja', left), ctrl: $('.pv-ctrl', right) }, { places: c.places, caps: c.caps, item: c.item, onChange: st => this.guidePV(st) });
+    this.pv = { tbl, target, n: d.n, places: c.places, item: c.item };
+    const parts = c.places.filter(k => target[k] > 0);
+    const plan = parts.map(k => `klik <b>+1 ${NM[k]}</b> ${target[k] === 1 ? 'sekali' : `sebanyak ${target[k]} kali`}`).join(', lalu ');
+    this.say(`Pelanggan mau <b>${d.n} ${c.item}</b>. ${d.n} = ${parts.map(k => `${target[k]} ${PN[k]}`).join(' + ')}. Yuk ${plan}!`, 'explain');
+    this.guidePV(tbl.get(), true);
+  },
+  guidePV(st, first) {
+    const g = this.pv; if (!g) return;
+    const nx = pvNext(st, g.target, g.places), NM = PV_NAME(g.item);
+    g.tbl.highlight(nx.key === 'serve' ? null : nx.key);
+    const sb = $('[data-dm="serve"]', this.el.body); if (sb) sb.classList.toggle('hl', nx.key === 'serve');
+    if (first) return;
+    let msg;
+    if (nx.key === 'serve') msg = `Pas! ${compText(g.target, g.places, g.item)} = <b>${g.n} ${g.item}</b>. Sekarang tekan <b>Sajikan Pesanan!</b>`;
+    else if (nx.dir > 0) msg = (st[nx.k] || 0) === 0 ? `Sekarang klik <b>+1 ${NM[nx.k]}</b> ${kali(nx.need)}.` : `Bagus! Klik <b>+1 ${NM[nx.k]}</b> ${kali(nx.need)} lagi. (${st[nx.k]} dari ${g.target[nx.k]})`;
+    else msg = `Ups, ${NM[nx.k].toLowerCase()} kelebihan ${nx.need}. Klik <b>−1 ${NM[nx.k]}</b> ${kali(nx.need)}.`;
+    this.say(msg, nx.key === 'serve' ? 'cheer' : nx.dir < 0 ? 'think' : 'explain');
+  },
+  mountOP(c, d) {
+    const left = $('.dm-left', this.el.body), right = $('.dm-right', this.el.body);
+    left.innerHTML = '<div class="dm-sim" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
+    right.innerHTML = `<div class="dm-reg"></div>${this.serveBtn(true)}`;
+    this.reg = Register($('.dm-reg', right), { onChange: (v, k) => this.onKey(v, k) });
+    this.reg.lock(true);
+    const host = $('.dm-sim', left), noop = () => {};
+    let seq;
+    if (d.sim === 'tray') { this.comp = TrayOps(host, { mode: 'demo', a: d.a, b: d.b, say: noop, T: PartT, onAct: () => this.onSim() }); seq = Array(d.b).fill('move'); }
+    else if (d.sim === 'column') { this.comp = ColumnCalc(host, { mode: 'demo', a: d.a, b: d.b, say: noop, onAct: () => this.onSim() }); seq = ['ones', (d.a % 10) + (d.b % 10) >= 10 ? 'carry' : null, 'tens'].filter(Boolean); }
+    else { this.comp = MultDiv(host, { mode: 'demo', g: d.g, e: d.e, say: noop, onAct: () => this.onSim() }); seq = Array(d.g).fill('pack'); }
+    this.op = { d, seq, step: 0, phase: 'sim', ans: String(d.ans) };
+    const intro = {
+      tray: `Di nampan ada <b>${d.a} roti</b>. Ada <b>${d.b} roti baru</b> dari oven. Klik <b>Pindahkan 1 roti</b> sambil hitung lanjut dari ${d.a}!`,
+      column: `Kita hitung <b>${d.a} + ${d.b}</b>. Mulai dari satuan! Klik <b>Gabung satuan</b>.`,
+      mult: `Pesanan: <b>${d.g} kotak</b> donat, tiap kotak isi <b>${d.e}</b>. Klik <b>Susun 1 kotak</b> ${kali(d.g)} sambil menjumlahkan.`
+    }[d.sim];
+    this.say(intro, 'explain');
+    this.guideOP();
+  },
+  keysText() { return this.op.ans.split('').join(', lalu '); },
+  guideOP() {
+    const o = this.op; if (!o) return;
+    const sb = $('[data-dm="serve"]', this.el.body);
+    this.comp.highlight(o.phase === 'sim' ? o.seq[o.step] : null);
+    if (o.phase === 'sim') { this.reg.highlight(null); if (sb) { sb.disabled = true; sb.classList.remove('hl'); } return; }
+    const v = this.reg.value();
+    if (v === o.ans) { o.phase = 'serve'; this.reg.highlight(null); if (sb) { sb.disabled = false; sb.classList.add('hl'); } return; }
+    o.phase = 'keys'; if (sb) { sb.disabled = true; sb.classList.remove('hl'); }
+    this.reg.highlight(o.ans.startsWith(v) ? o.ans[v.length] : 'del');
+  },
+  onSim() {
+    const o = this.op; if (!o || o.phase !== 'sim' || !this.live()) return;
+    o.step++;
+    const d = o.d, a1 = d.a % 10, b1 = d.b % 10, a10 = Math.floor(d.a / 10), b10 = Math.floor(d.b / 10);
+    const finished = o.step >= o.seq.length;
+    let msg = '';
+    if (d.sim === 'tray') {
+      msg = finished ? `Semua roti sudah di nampan: <b>${d.a} + ${d.b} = ${d.ans}</b>. Ketik <b>${d.ans}</b> di mesin kasir: tekan ${this.keysText()}.` : `Bagus, <b>${d.a + o.step}</b>! Pindahkan lagi, ya.`;
+    } else if (d.sim === 'column') {
+      const done = o.seq[o.step - 1];
+      if (done === 'ones') msg = `Satuan: ${a1} + ${b1} = <b>${a1 + b1}</b>. ` + (a1 + b1 >= 10 ? 'Lebih dari 9, jadi 10 roti masuk 1 kotak. Klik <b>Simpan 1 kotak</b>.' : 'Lanjut klik <b>Gabung puluhan</b>.');
+      if (done === 'carry') msg = `Tulis <b>${(a1 + b1) % 10}</b> di satuan, simpan <b>1</b> puluhan. Sekarang klik <b>Gabung puluhan</b>: ${a10} + ${b10} + 1.`;
+      if (done === 'tens') { const c1 = a1 + b1 >= 10 ? 1 : 0; msg = `Puluhan: ${a10} + ${b10}${c1 ? ' + 1' : ''} = <b>${a10 + b10 + c1}</b>. Hasilnya <b>${d.ans}</b>! Ketik di mesin kasir: tekan ${this.keysText()}.`; }
+    } else {
+      msg = o.step === 1 ? `Kotak 1: <b>${d.e}</b> donat.` : `Kotak ${o.step}: ${d.e * (o.step - 1)} + ${d.e} = <b>${d.e * o.step}</b>.`;
+      msg += finished ? ` Jadi <b>${d.g} × ${d.e} = ${Array(d.g).fill(d.e).join(' + ')} = ${d.ans}</b>. Ketik di mesin kasir: tekan ${this.keysText()}.` : ' Susun lagi!';
+    }
+    if (finished) { o.phase = 'keys'; this.reg.lock(false); }
+    this.say(msg, finished ? 'cheer' : 'explain');
+    this.guideOP();
+  },
+  onKey(v, k) {
+    const o = this.op; if (!o || o.phase === 'sim' || o.phase === 'done') return;
+    if (v === o.ans) this.say(`Angka <b>${o.ans}</b> sudah di layar kasir. Tekan <b>Sajikan Pesanan!</b>`, 'cheer');
+    else if (o.ans.startsWith(v)) this.say(v ? `Bagus! Sekarang tekan <b>${o.ans[v.length]}</b>.` : `Ketik ${o.ans}: tekan ${this.keysText()}.`, 'explain');
+    else this.say(`Ups, itu angka ${k === 'del' ? '' : k}. Tekan <b>Hapus</b> dulu, ya.`, 'think');
+    this.guideOP();
+  },
+  serve() {
+    const c = CLS(this.cls), d = c.demos[this.idx];
+    if (this.ok[this.idx]) return;
+    if (d.kind === 'pv') {
+      const st = this.pv.tbl.get();
+      if (c.places.every(k => (st[k] || 0) === this.pv.target[k])) this.complete();
+      else { SFX.soft(); this.say('Belum pas. Ikuti tombol yang bercahaya dulu, ya.', 'think'); }
+    } else if (this.op.phase === 'serve' && this.reg.value() === this.op.ans) this.complete();
+    else { SFX.soft(); this.say('Ikuti langkah yang bercahaya dulu, ya.', 'think'); }
+  },
+  complete() {
+    const i = this.idx; this.ok[i] = true;
+    if (this.pv) { this.pv.tbl.lock(true); this.pv.tbl.highlight(null); }
+    if (this.op) { this.op.phase = 'done'; this.reg.lock(true); this.reg.highlight(null); this.comp.highlight(null); }
+    SFX.chaching();
+    const right = $('.dm-right', this.el.body), last = i === 1;
+    if (last) Flow.done[1] = true;
+    right.innerHTML = `<div class="done-box"><span class="db-ico">${IC.check}</span><b>Contoh ${i + 1} selesai!</b><span>${last ? 'Dua contoh sudah selesai. Pelanggan sungguhan sudah menunggu!' : 'Hebat! Sekarang coba contoh berikutnya.'}</span></div>` +
+      (last ? `<button class="btn honey big pulse" type="button" data-dm="open">Siap! Buka Toko Sekarang! ${IC.bell}</button>` : `<button class="btn big" type="button" data-dm="next">Lanjut ke Contoh 2 →</button>`);
+    this.say(last ? 'Kamu sudah siap jadi koki! Tekan <b>Siap! Buka Toko Sekarang!</b>' : 'Hebat! Contoh 1 selesai. Lanjut ke contoh berikutnya!', 'cheer');
+    this.el.prog.querySelectorAll('.dm-dot').forEach((dot, k) => { dot.className = `dm-dot ${this.ok[k] ? 'ok' : k === i ? 'cur' : ''}`; });
+  }
+};
+/* =========================================================
+   10. TAHAP 3: BUKA TOKO (5 pelanggan, dinilai)
+   ========================================================= */
+const COIN_PER = 10;
+const THANKS = ['Terima kasih, Chef! Pesanan saya pas sekali.', 'Mantap, pas! Terima kasih, Chef.', 'Hore, pas! Aku senang sekali!', 'Pas sekali, Nak. Kakek senang!', 'Yes, tepat! Terima kasih, Chef!'];
+const OOPS = ['Hmm, sepertinya pesanan saya belum pas, Chef.', 'Eh, jumlahnya kok belum pas, ya?', 'Lho, kok belum sesuai pesananku?', 'Sepertinya belum pas, Nak. Coba Chef Kuki jelaskan.', 'Hmm, sepertinya belum tepat, deh.'];
+const symIt = (sym, cls = '', kind = 'one') => `<svg class="it ${kind} ${cls}" aria-hidden="true"><use href="#${sym}"/></svg>`;
+const specIt = spec => symIt(spec.sym, spec.cls || '');
+const donutIt = i => symIt('sDonut', FLAV[i % FLAV.length]);
+function pvIcon(k, item, i = 0) {
+  if (k === 'r') return symIt('sRack', '', 'rack');
+  if (k === 'p') return symIt(boxSym(item), '', 'box');
+  return symIt(onesSym(item), item === 'donat' ? FLAV[i % FLAV.length] : '');
+}
+const wordsOf = (n, P) => { const d = digitsOf(n); return P.includes('r') ? `${d.r} ratusan, ${d.p} puluhan, dan ${d.s} satuan` : `${d.p} puluhan dan ${d.s} satuan`; };
+
+/* ---- Visual soal cerita di area kerja ---- */
+function visHTML(o) {
+  const v = o.vis;
+  switch (v.t) {
+    case 'add': {
+      const dish = (n, spec, label) => `<div class="dish"><div class="dish-in" style="--cols:${n > 6 ? 4 : 3}">${times(n, () => specIt(spec))}</div><small>${n} ${label}</small></div>`;
+      return `<div class="grp-row">${dish(v.a, v.ia, v.la)}<span class="bigop">+</span>${dish(v.b, v.ib, v.lb)}</div>`;
+    }
+    case 'sub': {
+      const keep = v.a - v.b;
+      return `<div class="grp-row"><div class="dish"><div class="case">${times(v.a, i => `<span class="cs-cell${i >= keep ? ' gone' : ''}">${donutIt(i)}</span>`)}</div><small>Etalase: ${v.a} donat</small></div><div class="bag"><svg aria-hidden="true"><use href="#sBag"/></svg><b>Dibeli ${v.b}</b></div></div>`;
+    }
+    case 'need':
+      return `<div class="dish"><div class="nampan need-grid">${times(v.need, i => (i < v.have ? `<span class="slot full">${food('sBun', 36)}</span>` : '<span class="slot need"></span>'))}</div><small>Nampan untuk ${v.need} roti, baru terisi ${v.have}</small></div>`;
+    case 'pvadd': {
+      const grp = (n, spec, label) => `<div class="pvgroup"><div class="pvg-in">${times(Math.floor(n / 10), () => symIt(v.box, '', 'box'))}<span class="ones-grid">${times(n % 10, () => specIt(spec))}</span></div><span class="lbl">${n} ${label}</span></div>`;
+      return `<div class="grp-row">${grp(v.a, v.ia, v.la)}<span class="bigop">+</span>${grp(v.b, v.ib, v.lb)}</div>`;
+    }
+    case 'pvsub':
+      return `<div class="grp-row"><div class="pvgroup"><div class="pvg-in">${times(Math.floor(v.a / 10), () => symIt('sBoxD', '', 'box'))}<span class="ones-grid">${times(v.a % 10, i => donutIt(i))}</span></div><span class="lbl">Stok pagi: ${v.a} donat</span></div><span class="bigop">−</span><div class="bag"><svg aria-hidden="true"><use href="#sBag"/></svg><b>Terjual ${v.b}</b></div></div>`;
+    case 'boxes':
+      return `<div class="md-boxes">${times(v.g, () => `<div class="pk"><div class="pkbox"><div class="lid"><span>isi ${v.e}</span></div><div class="in">${times(v.e, () => symIt(v.sym))}</div></div></div>`)}</div><span class="vis-cap">${v.g} kotak ${v.lbl}, tiap kotak isi ${v.e}</span>`;
+    case 'share':
+      return `<div class="md-share"><div class="bowl"><div class="bowl-in">${times(v.total, i => donutIt(i))}</div><small>${v.total} donat</small></div><span class="bigop">${IC.arrow}</span><div class="plates">${times(v.plates, i => `<div class="plate"><div class="plate-in"></div><small>Piring ${i + 1}</small></div>`)}</div></div>`;
+    case 'boxplus':
+      return `<div class="grp-row"><div class="md-boxes">${times(v.g, () => `<div class="pk"><div class="pkbox"><div class="lid"><span>isi ${v.e}</span></div><div class="in">${times(v.e, j => donutIt(j))}</div></div></div>`)}</div><span class="bigop">+</span><div class="dish"><div class="dish-in" style="--cols:3">${times(v.extra, j => donutIt(j + 2))}</div><small>${v.extra} donat satuan</small></div></div>`;
+  }
+  return '';
+}
+
+/* ---- Diagnosis pesanan nilai tempat (komposisi harus tepat) ---- */
+function pvDiagnose(c, o, g) {
+  const P = c.places, it = c.item, t = digitsOf(o.n), G = totalOf(g), N = o.n;
+  const NM = { r: 'Rak ratusan', p: 'Kotak puluhan', s: `${cap(it)} satuan` };
+  const lines = [];
+  const piledS = g.s >= 10, piledP = P.includes('r') && g.p >= 10;
+  if (piledS || piledP) {
+    lines.push(G === N ? 'Jumlahnya sudah pas, tetapi susunannya <b>belum tepat</b>.' : `Jumlahnya ${G < N ? 'kurang' : 'lebih'} ${Math.abs(N - G)} dari pesanan ${N}.`);
+    if (piledS) lines.push(`Setiap <b>10 ${it} satuan</b> harus masuk ke <b>1 kotak puluhan</b>. Jadi ${g.s} ${it} satuan = ${Math.floor(g.s / 10)} kotak + ${g.s % 10} ${it} satuan.`);
+    if (piledP) lines.push(`Ada ${g.p} kotak. Setiap <b>10 kotak puluhan</b> harus disusun menjadi <b>1 rak ratusan</b>: ${g.p} kotak = ${Math.floor(g.p / 10)} rak dan ${g.p % 10} kotak.`);
+  } else if (P.includes('r') && t.p === 0 && g.p > 0 && g.r === t.r) {
+    lines.push('Angka <b>0</b> di tempat puluhan artinya <b>tidak ada</b> kotak puluhan.');
+    if (g.s !== t.s) lines.push(`Angka ${t.s} ada di tempat satuan, jadi sajikan <b>${t.s} ${it} satuan</b>.`);
+  } else if (g.p === t.s && g.s === t.p && t.p !== t.s && g.r === t.r) {
+    lines.push(`Kotak puluhan dan ${it} satuan <b>tertukar</b>. Angka puluhan (${t.p}) untuk kotak, angka satuan (${t.s}) untuk ${it} satuan.`);
+  } else {
+    P.forEach(k => { const d = g[k] - t[k]; if (d) lines.push(`${NM[k]}: kamu sajikan ${g[k]}, seharusnya ${t[k]} (${d > 0 ? 'kelebihan' : 'kurang'} ${Math.abs(d)}).`); });
+  }
+  return `Kamu menyajikan <b>${compText(g, P, it)}</b>, jumlahnya ${G} ${it}.<ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+}
+function pvExplainVis(c, o, g) {
+  const P = c.places, it = c.item, t = digitsOf(o.n), NMC = { r: 'Ratusan', p: 'Puluhan', s: 'Satuan' };
+  let x = '';
+  if (g.s >= 10) x += `<div class="xchg-vis"><span class="ten">${times(10, i => pvIcon('s', it, i))}</span>${IC.arrow}${pvIcon('p', it)}<span>10 ${it} satuan = 1 kotak puluhan</span></div>`;
+  if (P.includes('r') && g.p >= 10) x += `<div class="xchg-vis"><span class="ten">${times(10, () => pvIcon('p', it))}</span>${IC.arrow}${pvIcon('r', it)}<span>10 kotak = 1 rak ratusan</span></div>`;
+  x += `<div class="xgroups">${P.map(k => `<div class="xg"><span class="lbl">${NMC[k]}</span><div class="xg-in${k === 's' ? '' : ' wide'}">${t[k] ? times(t[k], i => pvIcon(k, it, i)) : '<span class="xg-empty">tidak ada</span>'}</div><span class="run">${t[k]} × ${PV_VAL[k]} = ${t[k] * PV_VAL[k]}</span></div>`).join('')}</div>`;
+  x += `<span class="xcap">${P.map(k => t[k] * PV_VAL[k]).join(' + ')} = ${o.n}</span>`;
+  return x;
+}
+/* ---- Visual "Cara menghitungnya" untuk soal operasi ---- */
+function opExplainVis(o) {
+  const v = o.vis;
+  const xb = (svg, em, cls = '') => `<span class="xb ${cls}">${svg}${em ? `<em>${em}</em>` : ''}</span>`;
+  switch (v.t) {
+    case 'add':
+      return `<div class="xb-row">${times(v.a, i => xb(specIt(v.ia), i + 1))}<span class="xplus">+</span>${times(v.b, i => xb(specIt(v.ib), v.a + i + 1, 'b2'))}</div><span class="xcap">Mulai dari ${v.a}, lalu hitung lanjut: ${range(v.a + 1, v.a + v.b).join(', ')}</span>`;
+    case 'sub': {
+      const keep = v.a - v.b;
+      return `<div class="xb-row">${times(v.a, i => (i < keep ? xb(donutIt(i), i + 1) : xb(donutIt(i), '', 'gone')))}</div><span class="xcap">${v.b} donat dicoret karena dibeli. Sisanya dihitung: 1 sampai ${keep}</span>`;
+    }
+    case 'need':
+      return `<div class="xb-row">${times(v.have, i => xb(symIt('sBun'), i + 1))}${times(v.need - v.have, i => `<span class="xb need">${v.have + i + 1}</span>`)}</div><span class="xcap">Dari ${v.have}, hitung lanjut sampai ${v.need}: ada ${v.need - v.have} roti lagi</span>`;
+    case 'pvadd': {
+      const a1 = v.a % 10, b1 = v.b % 10, s1 = a1 + b1, unit = v.ia.sym === 'sDonut' ? 'donat' : 'roti';
+      return `<div class="x-flex">${boardHTML({ t: 'add', a: v.a, b: v.b, onesDone: true, carried: s1 >= 10, tensDone: true })}<div class="xchg-vis col"><span>Satuan: ${a1} + ${b1} = ${s1} ${unit}</span><span class="ten">${times(10, () => specIt(v.ia))}</span><span>10 ${unit} masuk 1 kotak, sisa ${s1 - 10}</span></div></div><span class="xcap">Satuan dulu, lalu puluhan. Simpanan 1 ditulis di atas puluhan.</span>`;
+    }
+    case 'pvsub': {
+      const a1 = v.a % 10, b1 = v.b % 10;
+      return `<div class="x-flex">${boardHTML({ t: 'sub', a: v.a, b: v.b, borrowed: a1 < b1, onesDone: true, tensDone: true })}<div class="xchg-vis col"><span>${a1} − ${b1} tidak bisa</span>${symIt('sBoxD', '', 'box')}<span>Buka 1 kotak: ${a1} + 10 = ${a1 + 10} donat</span></div></div><span class="xcap">Pinjam 1 puluhan, lalu ${a1 + 10} − ${b1} = ${a1 + 10 - b1}</span>`;
+    }
+    case 'boxes':
+      return `<div class="xgroups">${times(v.g, i => `<div class="xg"><div class="xg-in">${times(v.e, () => symIt(v.sym))}</div><span class="run">${v.e * (i + 1)}</span></div>`)}</div><span class="xcap">${Array(v.g).fill(v.e).join(' + ')} = ${v.g * v.e}</span>`;
+    case 'share': {
+      const k = v.total / v.plates;
+      return `<div class="xgroups">${times(v.plates, i => `<div class="xg"><div class="xg-in">${times(k, j => donutIt(j))}</div><span class="run">Piring ${i + 1}: ${k}</span></div>`)}</div><span class="xcap">${v.total} donat dibagi rata ke ${v.plates} piring, tiap piring ${k}</span>`;
+    }
+    case 'boxplus':
+      return `<div class="xgroups">${times(v.g, i => `<div class="xg"><div class="xg-in">${times(v.e, j => donutIt(j))}</div><span class="run">${v.e * (i + 1)}</span></div>`)}<div class="xg extra"><div class="xg-in">${times(v.extra, j => donutIt(j + 2))}</div><span class="run">+ ${v.extra} = ${v.g * v.e + v.extra}</span></div></div><span class="xcap">${v.g} × ${v.e} = ${v.g * v.e}, lalu ${v.g * v.e} + ${v.extra} = ${v.g * v.e + v.extra}</span>`;
+  }
+  return '';
+}
+const genericWhy = (v, ans) => (v > ans
+  ? `<b>${v}</b> terlalu banyak, lebih ${v - ans} dari jawaban yang tepat. Coba hitung lagi pelan-pelan dengan langkah di sebelah kanan.`
+  : `<b>${v}</b> masih kurang ${ans - v} dari jawaban yang tepat. Coba hitung lagi pelan-pelan dengan langkah di sebelah kanan.`);
+
+/* ---- Kartu Penjelasan Chef Kuki (muncul saat pesanan belum tepat) ---- */
+function explainHTML(c, o, given, last) {
+  const P = c.places, it = c.item;
+  let s1show, s1text, s2show, s2text, vis;
+  if (o.kind === 'pv') {
+    const g = { r: 0, p: 0, s: 0, ...given }, t = digitsOf(o.n);
+    s1show = compChips(g, P, it); s1text = pvDiagnose(c, o, g);
+    s2show = compChips(t, P, it);
+    s2text = `Pesanan ${o.words ? `<b>${wordsOf(o.n, P)}</b> artinya <b>${o.n} ${it}</b>` : `<b>${o.n} ${it}</b>`}. Susunan yang tepat: <b>${compText(t, P, it)}</b>.`;
+    vis = pvExplainVis(c, o, g);
+  } else {
+    const v = Number(given);
+    s1show = `<div class="mini-screen">${given}</div><span class="xcap">Jawabanmu</span>`;
+    s1text = (o.why && o.why[v]) || genericWhy(v, o.ans);
+    s2show = `<div class="mini-screen ok">${o.ans}</div><span class="xcap">Jawaban tepat</span>`;
+    s2text = `Jawaban yang tepat adalah <b>${o.ans}</b>. ${o.note}`;
+    vis = opExplainVis(o);
+  }
+  return `<div class="modal xcard" role="dialog" aria-modal="true" aria-labelledby="xc-title">
+    <div class="xc-head"><div class="xc-chef">${chefSVG('explain')}</div><div><h2 id="xc-title">Kartu Penjelasan Chef Kuki</h2><p>Tidak apa-apa! Kita lihat bedanya bersama, supaya pesanan berikutnya pas.</p></div></div>
+    <div class="xc-grid">
+      <div class="xc-left">
+        <section class="xsec s1"><h3><i>1</i>Yang kamu sajikan</h3><div class="xs-body"><div class="xs-show">${s1show}</div><div class="xs-text">${s1text}</div></div></section>
+        <section class="xsec s2"><h3><i>2</i>Yang seharusnya disajikan</h3><div class="xs-body"><div class="xs-show">${s2show}</div><div class="xs-text">${s2text}</div></div></section>
+      </div>
+      <section class="xsec s3"><h3><i>3</i>Cara menghitungnya</h3><div class="xv">${vis}</div><ol class="steps">${o.steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol></section>
+    </div>
+    <div class="xc-foot"><span class="note">Ingat: ${o.note}</span><button class="btn big" type="button" data-mx="next" data-autofocus>${last ? 'Paham, Tutup Toko →' : 'Paham, Layani Pelanggan Berikutnya →'}</button></div>
+  </div>`;
+}
+
+const Toko = {
+  cls: null, idx: 0, results: [], coins: 0, phase: 'idle', finished: false, tbl: null, reg: null, chef: null, hintT: 0,
+  init() {
+    $('#tk-shelf1').innerHTML = times(5, i => donut(34, i));
+    $('#tk-shelf2').innerHTML = ['sBun', 'sChocBun', 'sCupcake', 'sCheeseBun', 'sStrawBun'].map(id => food(id, 34)).join('');
+    $('#tk-work').addEventListener('click', e => {
+      const b = e.target.closest('[data-tk]'); if (!b || b.disabled) return;
+      if (b.dataset.tk === 'serve') this.serve();
+      else if (b.dataset.tk === 'next') { SFX.click(); this.next(); }
+    });
+  },
+  open(clsId) {
+    Flow.set(clsId);
+    if (App.cur === 'resep') Flow.done[0] = true;
+    Object.assign(this, { cls: clsId, idx: 0, results: [], coins: 0, phase: 'idle', finished: false, tbl: null, reg: null });
+    App.go('toko');
+    $$('#tk-scene .fx').forEach(e => e.remove());
+    this.chef = $('#tk-chef .chef'); setMood(this.chef, 'smile');
+    $('#tk-coin-n').textContent = '0';
+    $('#tk-work').innerHTML = '';
+    $('#tk-cust').innerHTML = ''; $('#tk-cust').className = 'cust-slot';
+    $('#tk-order').style.visibility = 'hidden';
+    $('#tk-faces').innerHTML = CLS(clsId).cust.map((ci, i) => `<span class="pgw" data-i="${i}"></span>`).join('');
+    CLS(clsId).cust.forEach((ci, i) => this.setFace(i));
+    ScreenT.set(() => this.showOrder(), 260);
+  },
+  order() { return CLS(this.cls).orders[this.idx]; },
+  custIdx(i = this.idx) { return CLS(this.cls).cust[i]; },
+  setFace(i) {
+    const el = $(`#tk-faces .pgw[data-i="${i}"]`); if (!el) return;
+    const ci = this.custIdx(i), r = this.results[i], st = r ? (r.ok ? 'ok' : 'bad') : i === this.idx && this.phase !== 'idle' ? 'cur' : 'todo';
+    el.title = CUSTOMERS[ci].name + (r ? (r.ok ? ': pesanan tepat' : ': belum tepat') : '');
+    el.innerHTML = `<span class="pgf ${st}">${custSVG(ci, r && r.ok ? 'happy' : 'wait', true)}</span>${r ? `<span class="bdg ${st}">${r.ok ? IC.check : IC.cross}</span>` : ''}`;
+  },
+  showOrder() {
+    const o = this.order(), ci = this.custIdx();
+    this.phase = 'order';
+    const slot = $('#tk-cust');
+    slot.classList.remove('leave'); slot.innerHTML = custSVG(ci, 'wait'); restartAnim(slot, 'enter');
+    const ob = $('#tk-order'); ob.style.visibility = ''; ob.classList.remove('pop');
+    ob.innerHTML = `<small>${CUSTOMERS[ci].name}</small>${o.say}`; restartAnim(ob, 'enter');
+    setMood(this.chef, 'smile');
+    $('#tk-num').textContent = `Pelanggan ${this.idx + 1} dari ${CLS(this.cls).orders.length}`;
+    this.setFace(this.idx);
+    this.renderWork();
+    SFX.bell();
+  },
+  renderWork() {
+    const c = CLS(this.cls), o = this.order(), w = $('#tk-work');
+    this.tbl = null; this.reg = null;
+    w.innerHTML = `<div class="work-left"><div class="task-strip"><span class="ts-chef">${chefSVG('explain')}</span><span class="ts-text">${o.task}</span></div>${o.kind === 'pv' ? '<div class="tk-meja"></div>' : `<div class="vis">${visHTML(o)}</div>`}</div>
+      <div class="work-right">${o.kind === 'pv' ? '<div class="pv-ctrl"></div>' : '<div class="tk-reg"></div>'}<button class="btn honey big serve" type="button" data-tk="serve">Sajikan Pesanan! ${IC.serve}</button></div>`;
+    if (o.kind === 'pv') this.tbl = PVTable({ meja: $('.tk-meja', w), ctrl: $('.pv-ctrl', w) }, { places: c.places, caps: c.caps, item: c.item });
+    else this.reg = Register($('.tk-reg', w), { max: 3 });
+  },
+  hint(html) {
+    const strip = $('#tk-work .task-strip'); if (!strip) return;
+    const t = $('.ts-text', strip), ch = $('.ts-chef .chef', strip);
+    SFX.back(); t.innerHTML = html; restartAnim(strip, 'shake'); setMood(ch, 'think');
+    clearTimeout(this.hintT);
+    this.hintT = ScreenT.set(() => { if (t.isConnected && this.phase === 'order') { t.innerHTML = this.order().task; setMood(ch, 'explain'); } }, 3400);
+  },
+  serve() {
+    if (this.phase !== 'order') return;
+    const c = CLS(this.cls), o = this.order();
+    let ok, given;
+    if (o.kind === 'pv') {
+      given = this.tbl.get();
+      if (totalOf(given) === 0) { this.hint(`Meja saji masih kosong. Tekan <b>+1</b> untuk menaruh ${c.places.includes('r') ? 'rak, kotak, atau roti' : `kotak atau ${c.item}`}.`); return; }
+      const t = digitsOf(o.n);
+      ok = c.places.every(k => (given[k] || 0) === t[k]);
+    } else {
+      given = this.reg.value();
+      if (!given) { this.hint('Ketik dulu jawabanmu di <b>mesin kasir</b>, ya.'); return; }
+      ok = Number(given) === o.ans;
+    }
+    this.finish(ok, given);
+  },
+  finish(ok, given) {
+    this.phase = 'result';
+    const c = CLS(this.cls), i = this.idx, ci = this.custIdx(), last = i === c.orders.length - 1;
+    if (this.tbl) { this.tbl.lock(true); this.tbl = null; }
+    if (this.reg) this.reg.lock(true);
+    this.results[i] = { ok, given, ci };
+    this.setFace(i);
+    const cust = $('#tk-cust .cust'), ob = $('#tk-order'), right = $('#tk-work .work-right');
+    ob.classList.remove('enter');
+    if (ok) {
+      this.coins += COIN_PER;
+      SFX.chaching();
+      setMood(cust, 'happy'); setMood(this.chef, 'cheer');
+      ob.innerHTML = `<small>${CUSTOMERS[ci].name}</small>${THANKS[ci]}`; restartAnim(ob, 'pop');
+      this.fx(); this.bumpCoins();
+      right.innerHTML = `<div class="result-card ok"><span class="rc-ico">${IC.check}</span><b>Pesanan tepat!</b><span>${CUSTOMERS[ci].name} senang sekali.<br>Kamu dapat ${COIN_PER} koin roti.</span><button class="btn" type="button" data-tk="next">${last ? 'Tutup Toko, Lihat Hasil →' : 'Pelanggan Berikutnya →'}</button></div>`;
+      const nb = $('[data-tk="next"]', right); setTimeout(() => { if (nb.isConnected) nb.focus({ preventScroll: true }); }, 80);
+    } else {
+      SFX.soft();
+      setMood(cust, 'think'); setMood(this.chef, 'think');
+      ob.innerHTML = `<small>${CUSTOMERS[ci].name}</small>${OOPS[ci]}`; restartAnim(ob, 'pop');
+      right.innerHTML = `<div class="result-card bad"><span class="rc-ico">${IC.cross}</span><b>Belum tepat</b><span>Tidak apa-apa!<br>Chef Kuki akan menjelaskan.</span></div>`;
+      ScreenT.set(() => this.explain(given), 950);
+    }
+  },
+  explain(given) {
+    const c = CLS(this.cls), o = this.order();
+    Modal.open(explainHTML(c, o, given, this.idx === c.orders.length - 1));
+  },
+  next() {
+    if (this.phase !== 'result') return;
+    Modal.close();
+    const c = CLS(this.cls);
+    if (this.idx >= c.orders.length - 1) { this.close(); return; }
+    this.phase = 'leaving';
+    const slot = $('#tk-cust'); slot.classList.remove('enter'); restartAnim(slot, 'leave');
+    $('#tk-order').style.visibility = 'hidden';
+    $('#tk-work').innerHTML = '';
+    $$('#tk-scene .fx').forEach(e => e.remove());
+    SFX.whoosh();
+    this.idx++;
+    ScreenT.set(() => this.showOrder(), 480);
+  },
+  close() {
+    this.finished = true; this.phase = 'done';
+    Flow.done[2] = true;
+    Final.show(this.cls, this.results.slice(), this.coins);
+  },
+  fx() {
+    const sc = $('#tk-scene');
+    for (let i = 0; i < 8; i++) {
+      const el = document.createElement('span');
+      el.className = 'fx';
+      el.style.cssText = `left:${50 + rnd(140)}px;top:${30 + rnd(70)}px;animation-delay:${(i * 0.11).toFixed(2)}s;color:${i % 2 ? '#FF6B6B' : '#FFC43D'}`;
+      el.innerHTML = i % 2 ? IC.heart : IC.star;
+      sc.appendChild(el);
+      ScreenT.set(() => el.remove(), 2600);
+    }
+  },
+  bumpCoins() {
+    const box = $('#tk-coins');
+    $('#tk-coin-n').textContent = this.coins; restartAnim(box, 'bump');
+    const p = document.createElement('span'); p.className = 'coin-plus'; p.textContent = `+${COIN_PER}`;
+    box.appendChild(p); ScreenT.set(() => p.remove(), 1400);
+  },
+  activeReg() { return this.phase === 'order' && this.reg ? this.reg : null; },
+  enter() { if (this.phase === 'order') this.serve(); else if (this.phase === 'result' && !Modal.isOpen()) { const b = $('[data-tk="next"]'); if (b) b.click(); } }
+};
+Demo.activeReg = function () { const o = this.op; return o && this.reg && (o.phase === 'keys' || o.phase === 'serve') ? this.reg : null; };
+Demo.enter = function () {
+  if (!this.ok[this.idx]) { this.serve(); return; }
+  const b = $('[data-dm="next"],[data-dm="open"]', this.el.body); if (b) b.click();
+};
+
+/* =========================================================
+   11. TAHAP 4: APRESIASI (toko tutup)
+   ========================================================= */
+const Final = {
+  cls: null,
+  init() {
+    $('#scr-akhir').addEventListener('click', e => {
+      const b = e.target.closest('[data-fin]'); if (!b) return;
+      SFX.click();
+      if (b.dataset.fin === 'again') Toko.open(this.cls);
+      else if (b.dataset.fin === 'learn') Resep.open(this.cls);
+      else App.home();
+    });
+  },
+  show(clsId, results, coins) {
+    this.cls = clsId;
+    const c = CLS(clsId), total = c.orders.length, okN = results.filter(r => r && r.ok).length;
+    const stars = okN === total ? 3 : okN >= 3 ? 2 : 1;
+    const gelar = ['', 'Koki Semangat', 'Koki Hebat', 'Koki Bintang Emas'][stars];
+    const title = ['', 'Terima kasih sudah berjuang!', 'Kerja hebat, Koki Cilik!', 'Luar biasa, Koki Cilik!'][stars];
+    const msg = [
+      '',
+      'Setiap koki hebat pernah salah. Ulangi resep dan demo bersama Chef Kuki, lalu buka toko lagi, ya!',
+      'Banyak pelanggan pulang dengan senyum. Ingat-ingat kartu penjelasan tadi, lalu coba buka toko sekali lagi!',
+      'Semua pelanggan pulang dengan senyum. Kamu sudah menguasai resep hari ini!'
+    ][stars];
+    Best.save(clsId, stars);
+    App.go('akhir');
+    const el = $('#scr-akhir');
+    el.innerHTML = `<div class="fin-bg"><div class="rays"></div></div>
+      <div class="fin-wrap">
+        <div class="fin-left"><span class="closed-sign">Toko tutup</span><div class="fin-chef">${chefSVG('cheer')}</div><span class="fin-tag">Chef Kuki bangga padamu!</span></div>
+        <div class="fin-card">
+          <span class="fc-kick">Hasil kerja ${c.role} hari ini</span>
+          <h2 class="fc-title">${title}</h2>
+          <div class="fc-stars" role="img" aria-label="${stars} dari 3 bintang">${times(3, i => `<span class="st${i < stars ? ' on' : ''}" style="animation-delay:${(0.3 + i * 0.25).toFixed(2)}s">${IC.star}</span>`)}</div>
+          <div class="fc-stats">
+            <div class="stat"><small>Pelanggan puas</small><b>${okN} <em>dari ${total} Pelanggan</em></b></div>
+            <div class="stat"><small>Total Koin Roti</small><b><svg aria-hidden="true"><use href="#sCoin"/></svg>${coins}</b></div>
+          </div>
+          <div class="fc-gelar"><span class="medal">${IC.star}</span><span><small>Gelar hari ini</small><b>${gelar}</b></span></div>
+          <p class="fc-msg">${msg}</p>
+          <div class="fc-recap">${results.map(r => `<span class="rcp ${r.ok ? 'ok' : 'bad'}"><span class="face">${custSVG(r.ci, r.ok ? 'happy' : 'think', true)}</span>${CUSTOMERS[r.ci].name}${r.ok ? IC.check : IC.cross}</span>`).join('')}</div>
+          <div class="fc-btns">
+            <button class="btn honey" type="button" data-fin="again">${IC.reset}Buka Toko Lagi (Ulangi)</button>
+            <button class="btn" type="button" data-fin="learn">${IC.book}Ulangi Resep &amp; Demo</button>
+            <button class="btn ghost" type="button" data-fin="home">${IC.grid}Pilih Kelas Lain</button>
+          </div>
+        </div>
+      </div>`;
+    Confetti.burst(el);
+    SFX.fanfare();
+    ScreenT.set(() => { const b = $('[data-fin="again"]', el); if (b) b.focus({ preventScroll: true }); }, 300);
+  }
+};
+
+/* =========================================================
+   12. MULAI: aset, tombol suara, keyboard, skala layar
+   ========================================================= */
+function renderSound() {
+  const b = $('#sound-btn'), on = SFX.on;
+  b.innerHTML = `${on ? IC.soundOn : IC.soundOff}<span>SFX ${on ? 'On' : 'Off'}</span>`;
+  b.classList.toggle('off', !on);
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', on ? 'Matikan efek suara' : 'Nyalakan efek suara');
+}
+function askHome() {
+  if (App.cur === 'toko' && !Toko.finished && Toko.phase !== 'idle') {
+    Modal.open(`<div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="cf-title"><div class="cf-chef">${chefSVG('think')}</div><h2 id="cf-title">Tutup toko sekarang?</h2><p>Pelanggan masih menunggu. Kalau kembali ke beranda, hasil toko hari ini tidak disimpan.</p><div class="cf-btns"><button class="btn ghost" type="button" data-mx="stay" data-autofocus>Tetap di toko</button><button class="btn straw" type="button" data-mx="home">${IC.home}Ya, ke beranda</button></div></div>`);
+    return;
+  }
+  App.home();
+}
+function tapKey(k) {
+  const el = $(`#scr-${App.cur} [data-k="${k}"]`); if (!el) return;
+  el.classList.add('tap'); setTimeout(() => el.classList.remove('tap'), 130);
+}
+function onKey(e) {
+  SFX.unlock();
+  const k = e.key;
+  if (Modal.isOpen()) { if (k === 'Escape' && $('#modal-layer .confirm')) { Modal.close(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const reg = App.cur === 'toko' ? Toko.activeReg() : App.cur === 'demo' ? Demo.activeReg() : null;
+  const ae = document.activeElement, onPad = !!(ae && ae.closest && ae.closest('.key, .cbtn, .sn-btn'));
+  const onBtn = !!(ae && ae.tagName === 'BUTTON') && !onPad;
+  if (reg && /^[0-9]$/.test(k)) { e.preventDefault(); if (reg.press(k)) tapKey(k); }
+  else if (reg && (k === 'Backspace' || k === 'Delete')) { e.preventDefault(); if (reg.press('del')) tapKey('del'); }
+  else if (k === 'Enter' && !onBtn && !e.repeat) {
+    if (App.cur === 'toko') { e.preventDefault(); Toko.enter(); }
+    else if (App.cur === 'demo') { e.preventDefault(); Demo.enter(); }
+  }
+}
+function init() {
+  document.body.insertAdjacentHTML('afterbegin', buildDefs());
+  $$('[data-chef]').forEach(el => { el.innerHTML = chefSVG(el.dataset.chef, el.dataset.wave ? 'wave' : ''); });
+  Best.load();
+  Home.init(); Resep.init(); Demo.init(); Toko.init(); Final.init();
+  renderSound();
+  $('#sound-btn').addEventListener('click', () => { SFX.set(!SFX.on); renderSound(); if (SFX.on) { SFX.unlock(); SFX.click(); } });
+  $('#cbar').addEventListener('click', e => { if (e.target.closest('[data-nav="home"]')) { SFX.click(); askHome(); } });
+  $('#modal-layer').addEventListener('click', e => {
+    const b = e.target.closest('[data-mx]'); if (!b) return;
+    SFX.click();
+    if (b.dataset.mx === 'next') Toko.next();
+    else if (b.dataset.mx === 'stay') Modal.close();
+    else if (b.dataset.mx === 'home') App.home();
+  });
+  document.addEventListener('pointerdown', () => SFX.unlock(), { passive: true });
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', fit);
+  fit();
+  const errs = validateData();
+  if (errs.length) console.error('[Koki Cilik] Data soal bermasalah:', errs);
+  else console.info('[Koki Cilik] 15 pesanan & 6 contoh demo tervalidasi.');
+  window.KokiCilik = {
+    App, Flow, Resep, Demo, Toko, Final, CLASSES, validateData,
+    state() {
+      return {
+        screen: App.cur, cls: Flow.cls, done: Flow.done.slice(), modal: Modal.isOpen(), sfx: SFX.on,
+        resep: { tab: Resep.tab, A: [...Resep.tasks.A], B: [...Resep.tasks.B] },
+        demo: { idx: Demo.idx, ok: Demo.ok.slice(), phase: Demo.op ? Demo.op.phase : null },
+        toko: { idx: Toko.idx, phase: Toko.phase, coins: Toko.coins, results: Toko.results.map(r => !!(r && r.ok)) }
+      };
+    }
+  };
+}
+init();
+</script>
+</body>
+</html>
